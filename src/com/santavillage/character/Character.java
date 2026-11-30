@@ -86,7 +86,9 @@ public class Character {
         return str;
     }
 
-    public String updateMagicBar(){
-        
+    public String updateMagicBar(int k){
+        this.magicBar += k;
+        String str = this.name + " a " + this.magicBar + " de magie de noel.";
+        System.out.println(str);
     }
 }
