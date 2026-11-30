@@ -62,8 +62,8 @@ public class Character {
         return str;
     }
 
-    public String eat(){
-        
+    public String eat(FoodType food){
+
     }
 
     public String goesToRest(){
