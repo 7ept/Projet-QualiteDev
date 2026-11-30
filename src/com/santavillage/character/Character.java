@@ -1,5 +1,6 @@
 package com.santavillage.character;
-package com.santavillage.food.FoodType;
+
+import com.santavillage.food.FoodType;
 import java.util.Objects;
 
 public class Character {
@@ -77,11 +78,9 @@ public class Character {
 
         if (Dors){
             this.fatigue = Math.max(0 , this.fatigue - 20);
-            String str = this.name + " se repose...Zzz";
-            System.out.println(str);
+            str = this.name + " se repose...Zzz";
         } else {
-            String str = this.name + "se remet en activité !!";
-            System.out.println(str);
+            str = this.name + " se remet en activité !!";
         }
         System.out.println(str);
         return str;
