@@ -70,11 +70,24 @@ public class Character {
         return str;
     }
 
-    public String goesToRest(){
+    public String goesToRest(boolean Dors){
 
+        this.sleepy = Dors;
+        String str;
+
+        if (Dors){
+            this.fatigue = Math.max(0 , this.fatigue - 20);
+            String str = this.name + " se repose...Zzz";
+            System.out.println(str);
+        } else {
+            String str = this.name + "se remet en activité !!";
+            System.out.println(str);
+        }
+        System.out.println(str);
+        return str;
     }
 
     public String updateMagicBar(){
-
+        
     }
 }
