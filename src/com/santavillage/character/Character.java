@@ -1,4 +1,5 @@
 package com.santavillage.character;
+package com.santavillage.food.FoodType;
 import java.util.Objects;
 
 public class Character {
@@ -63,7 +64,7 @@ public class Character {
     }
 
     public String eat(FoodType food){
-        this.hunger = Math.max(0 , this.hunger - food.getNutritionalValue);
+        this.hunger = Math.max(0 , this.hunger - food.getNutritionalValue());
         String str = this.name + " a mangé " + food + " , maintenant sa faim est à " + this.hunger;
         System.out.println(str);
         return str;
