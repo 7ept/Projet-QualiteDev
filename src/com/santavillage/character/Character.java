@@ -1,0 +1,74 @@
+package com.santavillage.character;
+import java.util.Objects
+
+public class Character {
+    protected final String name;
+    protected final Gender gender; 
+    protected int age;
+    protected int hunger;
+    protected int fatigue;
+    protected boolean sleepy;
+    protected int magicBar;
+
+    protected Character(String name , Gender gender , int age , int magicBar){
+
+        this.name = Objects.requireNonNull(name, "Le nom ne doit pas être vide (-_-)");
+        this.gender = Objects.requireNonNull(gender, "Le genre ne doit pas être vide (-.-)");
+        this.age = Math.max(0,age);
+        this.hunger = 20;
+        this.fatigue = 10;
+        this.sleepy = false;
+        this.magicBar = magicBar;
+
+    }
+
+    public String getName(){
+        return name;
+    }
+
+    public Gender getGender(){
+        return gender;
+    }
+
+    public int getAge(){
+        return age;
+    }
+
+    public int getHunger(){
+        return hunger;
+    }
+
+    public int getFatigue(){
+        return fatigue;
+    }
+
+    public boolean isSleepy(){
+        return sleepy;
+    }
+
+    public int getMagicBar(){
+        return magicBar;
+    }
+
+    public String makeSound(){
+        str = System.out.println(this.name + "a fait un son !");
+        return str;
+    }
+
+    public String move(){
+        str = System.out.println(this.name + " se dirige vers " + buildingName);
+        return str;
+    }
+
+    public String eat(){
+        
+    }
+
+    public String goesToRest(){
+
+    }
+
+    public String updateMagicBar(){
+
+    }
+}
