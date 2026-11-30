@@ -1,5 +1,5 @@
 package com.santavillage.character;
-import java.util.Objects
+import java.util.Objects;
 
 public class Character {
     protected final String name;
@@ -51,12 +51,14 @@ public class Character {
     }
 
     public String makeSound(){
-        str = System.out.println(this.name + "a fait un son !");
+        String str = this.name + " a fait un son !";
+        System.out.println(str);
         return str;
     }
 
-    public String move(){
-        str = System.out.println(this.name + " se dirige vers " + buildingName);
+    public String move(String buildingName){
+        String str = this.name + " se dirige vers " + buildingName;
+        System.out.println(str);
         return str;
     }
 
