@@ -8,13 +8,15 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import com.santavillage.event.state.*;
+import com.santavillage.character.LivingSnowman;
+import com.santavillage.character.Character;
 
 
 
-public class  CharacterEventManager<T  extends EventTargetCharacter >
+public class  CharacterEventManager
 {
     private final Random random;
-    private final Map<T , CharacterState> currentStates = new HashMap<>();
+    private final Map<Character, CharacterState> currentStates = new HashMap<>();
     public CharacterEventManager()
     {
         this(new Random());
@@ -25,7 +27,7 @@ public class  CharacterEventManager<T  extends EventTargetCharacter >
     {
         this.random =Objects.requireNonNull(random);
     }
-    public List<String> processRandomEvents(Collection<T> characters, double probability)
+    public List<String> processRandomEvents(Collection<Character> characters, double probability)
     {
         Objects.requireNonNull(characters);
         
@@ -34,10 +36,10 @@ public class  CharacterEventManager<T  extends EventTargetCharacter >
             throw new IllegalArgumentException("impossible ");
         }
         List<String> logs = new ArrayList<>();
-        Iterator<T> it = characters.iterator();
+        Iterator<Character> it = characters.iterator();
         while (it.hasNext()) 
         {
-            T character = it.next();
+            Character character = it.next();
             if(random.nextDouble()<= probability)
                 {
                     logs.add(applyRandomEffect(character));
@@ -46,13 +48,13 @@ public class  CharacterEventManager<T  extends EventTargetCharacter >
         return logs;
        
     }
-    private String applyRandomEffect(T character)
+    private String applyRandomEffect(Character character)
     {
-        if (character.getClass().getSimpleName().toLowerCase().contains("snowman") && character.isIndoors())
+        if (character instanceof LivingSnowman)
             {
                 CharacterState melting = new MeltingState();
                 currentStates.put(character, melting);
-                character.adjustChristmasMagic(-15);
+                character.updateMagicBar(-15);
                 return formatLog(character, melting);
             }   
             int choice = random.nextInt(3);
@@ -71,18 +73,18 @@ public class  CharacterEventManager<T  extends EventTargetCharacter >
                     break;
 
                 default:
-                    return  character.getName() + "émet : " +character.emitSound();
+                    return  character.getName() + " émet : " +character.makeSound();
             }
             currentStates.put(character, nextState);
             return formatLog(character, nextState);
 
     }
-    private String formatLog(T character, CharacterState state)
+    private String formatLog(Character character, CharacterState state)
     {
         return "état " + character.getName()+ " -> "+ state.getClass().getSimpleName() + " Son : "+ state.getSoundEffect();  
     }
 
-    public CharacterState getCharacterState(T character)
+    public CharacterState getCharacterState(Character character)
     {
         return currentStates.getOrDefault(character, new NormalState());
     }
