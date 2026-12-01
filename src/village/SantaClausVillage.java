@@ -1,47 +1,92 @@
-package village;
-
+package com.santavillage.village;
+import java.util.ArrayList; 
+    
 public class SantaClausVillage {
 
-    SantaClaus santaClaus;
-    int maximumSurface;
-    int maximumOccupancy;
-    list<Buildings> currentBuildings;
+    private Santa santaClaus;
+    private int maximumSurface;
+    private int maximumOccupancy;
+    private ArrayList<Building> currentBuildings;
 
-    SantaClausVillage(SantaClaus santaClaus, int maximumOccupancy, int maximumSurface) {
+    public SantaClausVillage(Santa santaClaus, int maximumSurface, int maximumOccupancy) {
         this.santaClaus = santaClaus;
-        this.maximumOccupancy = maximumOccupancy;  
         this.maximumSurface = maximumSurface;
+        this.maximumOccupancy = maximumOccupancy;
+        this.currentBuildings = new ArrayList<Building>();
     }
 
-    getSantaClaus() {
+    public Santa getSantaClaus() {
         return this.santaClaus;
     }
 
-    getMaximumSurface() {
+    public int getMaximumSurface() {
         return this.maximumSurface;
     }
 
-    getMaximumOccupancy() {
+    public int getMaximumOccupancy() {
         return this.maximumOccupancy;
     }
-    getCurrentBuildings() {
+
+    public ArrayList<Building> getCurrentBuildings() {
         return this.currentBuildings;
     }
 
-    /*getPresentVillagePopulation() {
+    public boolean addBuilding(Building b) {
+        if (b == null) {
+            return false;
+        }
 
+        int currentSurface = 0;
+        for (int i = 0; i < this.currentBuildings.size(); i++) {
+            currentSurface = currentSurface + this.currentBuildings.get(i).getSurface();
+        }
+
+        if (currentSurface + b.getSurface() > this.maximumSurface) {
+            return false;
+        }
+
+        this.currentBuildings.add(b);
+        return true;
     }
-*/
-    addBuilding(Buildings building) {
-        if (this.currentBuildings.size() < this.maximumOccupancy) {
-            this.currentBuildings.add(building);
-        } else {
-            System.out.println("Maximum occupancy reached. Cannot add more buildings.");
+
+    public boolean removeBuilding(Building b) {
+        return this.currentBuildings.remove(b);
+    }
+
+    public int getPresentVillagePopulation() {
+        int total = 0;
+        for (int i = 0; i < this.currentBuildings.size(); i++) {
+            total = total + this.currentBuildings.get(i).getOccupancy();
+        }
+        return total;
+    }
+
+    public void showPresentVillagePopulation() {
+        System.out.println("Population du village : " + this.getPresentVillagePopulation());
+    }
+
+    public void showPopulationInAllBuildings() {
+        for (int i = 0; i < this.currentBuildings.size(); i++) {
+            this.currentBuildings.get(i).showCharacteristics();
         }
     }
-    removeBuilding(Buildings building) {
-        this.currentBuildings.remove(building);
-    }
-    getPresentVillagePopulation
 
+    public int getMaximumOccupancy() {
+        return this.maximumOccupancy;
+    }
+
+    public int getMaximumSurface() {
+        return this.maximumSurface;
+    }
+
+    public void startSimulation() {
+        System.out.println("Simulation du village du Père Noël :");
+        System.out.println("Surface maximale : " + this.maximumSurface);
+        System.out.println("Capacité maximale : " + this.maximumOccupancy);
+        System.out.println("Population actuelle : " + this.getPresentVillagePopulation());
+        System.out.println("Bâtiments actuels :");
+        for (int i = 0; i < this.currentBuildings.size(); i++) {
+            this.currentBuildings.get(i).showCharacteristics();
+        }
+    }
 }
