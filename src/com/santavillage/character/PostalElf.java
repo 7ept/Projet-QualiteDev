@@ -8,8 +8,9 @@ public class PostalElf extends Character implements Worker {
 
     @Override
     public String work() {
-        this.hunger = Math.max(100, this.hunger + 5);
-        this.fatigue = Math.max(100, this.fatigue + 3);
+        updateMagicBar(20);
+        this.hunger = Math.min(100, this.hunger + 5);
+        this.fatigue = Math.min(100, this.fatigue + 3);
         String str = this.name + " livre le courrier !";
         System.out.println(str);
         return str;
