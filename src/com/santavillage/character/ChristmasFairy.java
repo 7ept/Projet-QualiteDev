@@ -1,4 +1,5 @@
 package com.santavillage.character;
 
-public class ChristmasFairies {
+public class ChristmasFairy{
+    
 }
