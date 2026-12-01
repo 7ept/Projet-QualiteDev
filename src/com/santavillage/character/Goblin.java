@@ -9,7 +9,7 @@ public class Goblin extends Character implements Entertainer , Worker {
     @Override
     public String entertain() {
         this.magicBar = updateMagicBar(7);
-        String str = this.name + " est entrain de se divertir !";
+        String str = this.name + " est entrain de se divertir ! hihihi";
         System.out.println(str);
         return str;
     }
@@ -18,7 +18,7 @@ public class Goblin extends Character implements Entertainer , Worker {
     public String work() {
         this.hunger = Math.min(0, this.hunger - 5);
         this.fatigue = Math.min(0, this.fatigue - 3);
-        String str = this.name + " est entrain de travailler.";
+        String str = this.name + " est entrain de fabriquer des cadeaux.";
         System.out.println(str);
         return str;
     }
