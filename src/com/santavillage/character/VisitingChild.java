@@ -7,6 +7,11 @@ public class VisitingChild extends Character implements Entertainer {
     }
 
     @Override
+    public int updateMagicBar(int k) {
+        return super.updateMagicBar(2*k); 
+    }
+
+    @Override
     public String entertain() {
         this.magicBar = updateMagicBar(7);
         String str = this.name + " est entrain de s'amuser ! youpi";
