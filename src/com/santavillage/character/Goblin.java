@@ -25,6 +25,7 @@ public class Goblin extends Character implements Entertainer , Worker , Fantasti
 
     @Override
     public String beFantastic() {
+        
         String str = this.name + " fais sa danse de lutin";
         System.out.println(str);
         return str;
