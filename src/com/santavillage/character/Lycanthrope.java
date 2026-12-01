@@ -1,4 +1,4 @@
 package com.santavillage.character;
 
-public class Lycanthropes {
+public class Lycanthrope {
 }
