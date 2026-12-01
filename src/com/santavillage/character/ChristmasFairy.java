@@ -16,7 +16,7 @@ public class ChristmasFairy extends Character implements Worker , FantasticBeing
 
     @Override
     public String beFantastic() {
-        String str = this.name + " fais sa danse de lutin";
+        String str = this.name + " fais des paillettes !";
         System.out.println(str);
         return str;
     }
