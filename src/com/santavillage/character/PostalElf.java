@@ -1,4 +1,17 @@
 package com.santavillage.character;
 
-public class PostalElves {
+public class PostalElf extends Character implements Worker {
+
+    public PostalElf(String name , Gender gender , int age , int magicBar){
+        super(name , gender , age , magicBar);
+    }
+
+    @Override
+    public String work() {
+        this.hunger = Math.min(0, this.hunger - 5);
+        this.fatigue = Math.min(0, this.fatigue - 3);
+        String str = this.name + " livre le courrier !";
+        System.out.println(str);
+        return str;
+    }
 }
