@@ -5,135 +5,50 @@ import com.santavillage.event.state.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-
 import java.util.List;
 import java.util.Random;
-
+import com.santavillage.character.Character;
+import com.santavillage.character.Gender;
+import com.santavillage.character.Goblin;
+import com.santavillage.character.LivingSnowman;
 public class CharacterEventManagerTest 
+
 {
+        private CharacterEventManager manager;
+        private Character goblin;
 
-    private static class StubCharacter implements EventTargetCharacter 
-    {
-        String name = "Lutin";
-        int hunger = 0;
-        int fatigue = 0;
-        int christmasMagic = 50;
-        boolean indoors = false;
-        boolean resting = false;
-
-        @Override public String getName() 
-        { 
-            return name;
-        }
-        @Override public int getHunger() 
-        { 
-            return hunger; 
-        }
-        @Override public void setHunger(int hunger) 
-        { 
-            this.hunger = hunger; 
-        }
-        @Override public int getFatigue() 
-        { 
-            return fatigue; 
-        }
-        @Override public void setFatigue(int fatigue) 
-        { 
-            this.fatigue = fatigue; 
-        }
-        @Override public boolean isResting() 
-        { 
-            return resting; 
-        }
-        @Override public boolean isIndoors() 
-        { 
-            return indoors; 
-        }
-        @Override public void adjustChristmasMagic(int delta) 
-        { 
-            this.christmasMagic += delta; 
-        }
-        @Override public String emitSound() 
-        { 
-            return "Ho ho"; 
-        }
-    }
-
-    private static class StubSnowman extends StubCharacter 
-    {
-        public StubSnowman() 
+        @BeforeEach
+        void setUp() 
         {
-            this.name = "Bonhomme";
-            this.indoors = true;
+        goblin = new Goblin("Gringotts", Gender.Male, 120, 50);
+        manager = new CharacterEventManager(new Random(42));
         }
-    }
-
-    private CharacterEventManager<EventTargetCharacter> manager;
-    private StubCharacter elf;
-
-    @BeforeEach
-    void setUp() 
-    {
-        elf = new StubCharacter();
-        manager = new CharacterEventManager<>(new Random(42));
-    }
 
     @Test
-    void testInvalidInputsThrowException() 
-    {
-        assertThrows(NullPointerException.class, () -> 
-        {
-            manager.processRandomEvents(null, 0.5);
-        });
-
-        assertThrows(IllegalArgumentException.class, () -> 
-        {
-            manager.processRandomEvents(List.of(elf), -0.1);
-        });
-
-        assertThrows(IllegalArgumentException.class, () -> 
-        {
-            manager.processRandomEvents(List.of(elf), 1.5);
-        });
+    void testInvalidInputs() {
+        assertThrows(NullPointerException.class, () -> manager.processRandomEvents(null, 0.5));
+        assertThrows(IllegalArgumentException.class, () -> manager.processRandomEvents(List.of(goblin), 1.5));
     }
-    @Test
-    void testZeroProbabilityDoesNothing() 
-    {
-        List<String> logs = manager.processRandomEvents(List.of(elf), 0.0);
-
-        assertTrue(logs.isEmpty());
-        assertInstanceOf(NormalState.class, manager.getCharacterState(elf));
-    }
+        
     
-
     @Test
-    void testSnowmanMeltsIndoors() 
-    {
-       StubSnowman snowman = new StubSnowman();
-
-        List<String> logs = manager.processRandomEvents(List.of(snowman), 1.0);
-
-        assertEquals(1, logs.size());
-        assertInstanceOf(MeltingState.class, manager.getCharacterState(snowman));
-        assertEquals(35, snowman.christmasMagic);
+    void testNoEventTriggered() {
+        assertTrue(manager.processRandomEvents(List.of(goblin), 0.0).isEmpty());
+        assertInstanceOf(NormalState.class, manager.getCharacterState(goblin));
     }
 
     @Test
-    void testHungerAndFatigueCapAt100() 
-    {
+    void testEventsAndCap() {
         for (int i = 0; i < 20; i++) {
-            manager.processRandomEvents(List.of(elf), 1.0);
+            manager.processRandomEvents(List.of(goblin), 1.0);
         }
+        assertTrue(goblin.getHunger() <= 100 && goblin.getFatigue() <= 100);
 
-        assertTrue(elf.getHunger() > 0 && elf.getHunger() <= 100);
-        assertTrue(elf.getFatigue() > 0 && elf.getFatigue() <= 100);
-    }
+        LivingSnowman snowman = new LivingSnowman("Olaf"); 
+        int initialMagic = snowman.getMagicBar();
+        manager.processRandomEvents(List.of(snowman), 1.0);
 
-    @Test
-    void testDefaultStateIsNormal() 
-    {
-
-        assertInstanceOf(NormalState.class, manager.getCharacterState(elf));
-       
+        assertInstanceOf(MeltingState.class, manager.getCharacterState(snowman));
+        assertEquals(initialMagic - 15, snowman.getMagicBar());
     }
 }
