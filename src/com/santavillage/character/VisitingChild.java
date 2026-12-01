@@ -1,0 +1,17 @@
+package com.santavillage.character;
+
+public class VisitingChild extends Character implements Entertainer {
+
+    public VisitingChild(String name , Gender gender , int age , int magicBar) {
+        super(name , gender , age , magicBar);
+    }
+
+    @Override
+    public String entertain() {
+        this.magicBar = updateMagicBar(7);
+        String str = this.name + " est entrain de se divertir !";
+        System.out.println(str);
+        return str;
+    }
+
+}
