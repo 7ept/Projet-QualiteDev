@@ -1,4 +1,4 @@
 package com.santavillage.character;
 
-public class LivingSnowmen {
+public class LivingSnowman {
 }

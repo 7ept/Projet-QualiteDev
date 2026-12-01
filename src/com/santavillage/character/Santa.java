@@ -1,5 +1,7 @@
 package com.santavillage.character;
 
 public class Santa extends Character {
-    //vide pour l'instant
+    public Santa(String name, Gender gender, int age , int magicBar){
+        super(name , gender , age , magicBar);
+    }
 }

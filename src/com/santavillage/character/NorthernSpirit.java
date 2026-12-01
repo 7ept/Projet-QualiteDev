@@ -1,4 +1,4 @@
 package com.santavillage.character;
 
-public class NorthernSpirits {
+public class NorthernSpirit {
 }

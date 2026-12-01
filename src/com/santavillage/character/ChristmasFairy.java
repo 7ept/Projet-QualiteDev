@@ -3,7 +3,7 @@ package com.santavillage.character;
 public class ChristmasFairy extends Character implements Worker {
 
     public ChristmasFairy(String name , Gender gender , int age , int magicBar){
-        super(name , gender , age , magicBar)
+        super(name , gender , age , magicBar);
     }
 
     public String work() {
