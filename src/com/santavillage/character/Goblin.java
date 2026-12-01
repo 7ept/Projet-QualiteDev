@@ -1,6 +1,6 @@
 package com.santavillage.character;
 
-public class Goblin extends Character implements Entertainer {
+public class Goblin extends Character implements Entertainer , Worker {
 
     public Goblin(String name , Gender gender , int age , int magicBar) {
         super(name , gender , age , magicBar);
@@ -14,4 +14,12 @@ public class Goblin extends Character implements Entertainer {
         return str;
     }
 
+    @Override
+    public String work() {
+        this.hunger = Math.min(0, this.hunger - 5);
+        this.fatigue = Math.min(0, this.fatigue - 3);
+        String str = this.name + " est entrain de travailler.";
+        System.out.println(str);
+        return str;
+    }
 }
