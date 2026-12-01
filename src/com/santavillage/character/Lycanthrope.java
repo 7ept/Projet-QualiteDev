@@ -7,6 +7,7 @@ public class Lycanthrope extends Character implements FantasticBeing{
 
     @Override
     public String beFantastic() {
+        updateMagicBar(21);
         String str = this.name + " hurle de toutes ses forces !";
         System.out.println(str);
         return str;

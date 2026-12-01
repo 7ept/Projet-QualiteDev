@@ -7,6 +7,7 @@ public class LivingSnowman extends Character implements FantasticBeing{
 
     @Override
     public String beFantastic() {
+        updateMagicBar(22);
         String str = this.name + " fais une zone de neige !";
         System.out.println(str);
         return str;

@@ -13,7 +13,7 @@ public class VisitingChild extends Character implements Entertainer {
 
     @Override
     public String entertain() {
-        this.magicBar = updateMagicBar(7);
+        updateMagicBar(7);
         String str = this.name + " est entrain de s'amuser ! youpi";
         System.out.println(str);
         return str;

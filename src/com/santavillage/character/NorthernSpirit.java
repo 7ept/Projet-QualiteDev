@@ -7,6 +7,7 @@ public class NorthernSpirit extends Character implements FantasticBeing {
 
     @Override
     public String beFantastic() {
+        updateMagicBar(17);
         String str = this.name + " est entrain de vagabonder !";
         System.out.println(str);
         return str;
