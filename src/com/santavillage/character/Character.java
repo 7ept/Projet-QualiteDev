@@ -40,8 +40,18 @@ public class Character {
         return hunger;
     }
 
+    public int setHunger(int new_H){
+        this.hunger = new_H;
+        return this.hunger;
+    }
+
     public int getFatigue(){
         return fatigue;
+    }
+
+    public int setFatigue(int new_F){
+        this.fatigue = new_F;
+        return this.fatigue;
     }
 
     public boolean isSleepy(){

@@ -8,7 +8,7 @@ public class Goblin extends Character implements Entertainer , Worker , Fantasti
 
     @Override
     public String entertain() {
-        this.magicBar = updateMagicBar(7);
+        updateMagicBar(7);
         String str = this.name + " est entrain de se divertir ! hihihi";
         System.out.println(str);
         return str;
@@ -16,8 +16,9 @@ public class Goblin extends Character implements Entertainer , Worker , Fantasti
 
     @Override
     public String work() {
-        this.hunger = Math.max(100, this.hunger + 5);
-        this.fatigue = Math.max(100, this.fatigue + 3);
+        updateMagicBar(15);
+        this.hunger = Math.min(100, this.hunger + 5);
+        this.fatigue = Math.min(100, this.fatigue + 3);
         String str = this.name + " est entrain de fabriquer des cadeaux.";
         System.out.println(str);
         return str;
@@ -25,6 +26,7 @@ public class Goblin extends Character implements Entertainer , Worker , Fantasti
 
     @Override
     public String beFantastic() {
+        updateMagicBar(9);
         String str = this.name + " fais sa danse de lutin";
         System.out.println(str);
         return str;
