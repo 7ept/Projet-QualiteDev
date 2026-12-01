@@ -1,6 +1,8 @@
 package com.santavillage.village;
-import java.util.ArrayList; 
-    
+import java.util.ArrayList;
+
+import com.santavillage.character.Santa;
+
 public class SantaClausVillage {
 
     private Santa santaClaus;
