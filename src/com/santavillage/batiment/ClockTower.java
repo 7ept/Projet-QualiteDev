@@ -39,4 +39,3 @@ public class ClockTower extends UnoccupiableBuilding {
         System.out.println("  Il est " + getTime());
     }
 }
-
