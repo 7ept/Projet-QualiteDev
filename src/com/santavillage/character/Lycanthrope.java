@@ -1,6 +1,6 @@
 package com.santavillage.character;
 
-public class Lycanthrope extends Character implements FantasticBeing{
+public class Lycanthrope extends Creature implements FantasticBeing{
     public Lycanthrope(String name , Gender gender , int age , int magicBar) {
         super(name , gender , age , magicBar);
     }

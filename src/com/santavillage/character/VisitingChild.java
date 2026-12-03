@@ -1,6 +1,6 @@
 package com.santavillage.character;
 
-public class VisitingChild extends Character implements Entertainer {
+public class VisitingChild extends Humanoid implements Entertainer {
 
     public VisitingChild(String name , Gender gender , int age , int magicBar) {
         super(name , gender , age , magicBar);
