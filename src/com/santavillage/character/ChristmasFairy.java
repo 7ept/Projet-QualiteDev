@@ -1,6 +1,6 @@
 package com.santavillage.character;
 
-public class ChristmasFairy extends Character implements Worker , FantasticBeing {
+public class ChristmasFairy extends Creature implements Worker , FantasticBeing {
 
     public ChristmasFairy(String name , Gender gender , int age , int magicBar){
         super(name , gender , age , magicBar);

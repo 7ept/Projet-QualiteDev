@@ -1,6 +1,6 @@
 package com.santavillage.character;
 
-public class Goblin extends Character implements Entertainer , Worker , FantasticBeing{
+public class Goblin extends Creature implements Entertainer , Worker , FantasticBeing{
 
     public Goblin(String name , Gender gender , int age , int magicBar) {
         super(name , gender , age , magicBar);

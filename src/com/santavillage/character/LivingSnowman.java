@@ -1,6 +1,6 @@
 package com.santavillage.character;
 
-public class LivingSnowman extends Character implements FantasticBeing{
+public class LivingSnowman extends Creature implements FantasticBeing{
     public LivingSnowman(String name , Gender gender , int age , int magicBar){
         super(name, gender, age, magicBar);
     }
