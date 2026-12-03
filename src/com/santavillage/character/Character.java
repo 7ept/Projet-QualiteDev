@@ -3,7 +3,7 @@ package com.santavillage.character;
 import com.santavillage.food.FoodType;
 import java.util.Objects;
 
-public class Character {
+public abstract class Character {
     protected final String name;
     protected final Gender gender; 
     protected int age;
