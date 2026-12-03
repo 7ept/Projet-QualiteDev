@@ -1,6 +1,6 @@
 package com.santavillage.character;
 
-public class PostalElf extends Character implements Worker {
+public class PostalElf extends Creature implements Worker {
 
     public PostalElf(String name , Gender gender , int age , int magicBar){
         super(name , gender , age , magicBar);

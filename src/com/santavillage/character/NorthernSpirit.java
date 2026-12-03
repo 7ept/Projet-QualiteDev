@@ -1,6 +1,6 @@
 package com.santavillage.character;
 
-public class NorthernSpirit extends Character implements FantasticBeing {
+public class NorthernSpirit extends Creature implements FantasticBeing {
     public NorthernSpirit(String name , Gender gender , int age , int magicBar){
         super(name, gender, age, magicBar);
     }
