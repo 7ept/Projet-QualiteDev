@@ -1,54 +1,28 @@
 package com.santavillage.event;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
 import java.util.Random;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
 import com.santavillage.event.state.*;
 import com.santavillage.character.LivingSnowman;
 import com.santavillage.character.Character;
 
 
 
-public class  CharacterEventManager
+public class  CharacterEventManager extends AbstractEventManager<Character, CharacterState>
 {
-    private final Random random;
-    private final Map<Character, CharacterState> currentStates = new HashMap<>();
+
     public CharacterEventManager()
     {
-        this(new Random());
-
-
+        super();
     }
     public CharacterEventManager(Random random)
     {
-        this.random =Objects.requireNonNull(random);
+        super(random);
     }
-    public List<String> processRandomEvents(Collection<Character> characters, double probability)
-    {
-        Objects.requireNonNull(characters);
-        
-        if (probability <0.0|| probability> 1.0)
-        {
-            throw new IllegalArgumentException("impossible ");
-        }
-        List<String> logs = new ArrayList<>();
-        Iterator<Character> it = characters.iterator();
-        while (it.hasNext()) 
-        {
-            Character character = it.next();
-            if(random.nextDouble()<= probability)
-                {
-                    logs.add(applyRandomEffect(character));
-                }    
-        }
-        return logs;
-       
+    @Override
+    protected CharacterState getDefaultState() {
+        return new NormalState();
     }
-    private String applyRandomEffect(Character character)
+    @Override 
+    protected String applyRandomEffect(Character character)
     {
         if (character instanceof LivingSnowman)
             {
@@ -86,7 +60,7 @@ public class  CharacterEventManager
 
     public CharacterState getCharacterState(Character character)
     {
-        return currentStates.getOrDefault(character, new NormalState());
+        return getState(character);
     }
 
 }
