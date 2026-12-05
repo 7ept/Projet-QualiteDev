@@ -6,7 +6,6 @@ import java.util.Random;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Iterator;
 import com.santavillage.event.state.*;
 import com.santavillage.character.LivingSnowman;
 import com.santavillage.character.Character;
@@ -36,14 +35,12 @@ public class  CharacterEventManager
             throw new IllegalArgumentException("impossible ");
         }
         List<String> logs = new ArrayList<>();
-        Iterator<Character> it = characters.iterator();
-        while (it.hasNext()) 
-        {
-            Character character = it.next();
-            if(random.nextDouble()<= probability)
-                {
-                    logs.add(applyRandomEffect(character));
-                }    
+        
+        for (Character character : characters) {
+            Objects.requireNonNull(character);
+            if (random.nextDouble() < probability) {
+                logs.add(applyRandomEffect(character));
+            }
         }
         return logs;
        
