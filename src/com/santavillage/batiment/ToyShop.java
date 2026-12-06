@@ -19,3 +19,4 @@ public class ToyShop extends Building {
         System.out.println(getCharacters().size() + " personnages se divertissent.");
     }
 }
+

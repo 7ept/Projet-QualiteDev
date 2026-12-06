@@ -13,4 +13,8 @@ public class MagicSchool extends Building {
         return true;
     }
 
+    public void study(){
+        System.out.println(getCharacters().size()+ "éléves qui apprend à se comporter en créature fantastique");
+    }
+
 }

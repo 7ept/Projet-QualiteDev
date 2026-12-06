@@ -29,3 +29,4 @@ public class DormitoryChalet extends Building {
         }
     }
 }
+

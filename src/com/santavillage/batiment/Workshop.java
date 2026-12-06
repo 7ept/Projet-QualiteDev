@@ -1,7 +1,7 @@
 package com.santavillage.batiment;
 
 import com.santavillage.character.Character;
-import com.santavillage.character.ChristmasFairies;
+import com.santavillage.character.ChristmasFairy;
 import com.santavillage.character.Goblin;
 
 public class Workshop extends Building {
@@ -12,7 +12,7 @@ public class Workshop extends Building {
 
     @Override
     protected boolean canAdmit(Character character) {
-        return character instanceof Goblin || character instanceof ChristmasFairies;
+        return character instanceof Goblin || character instanceof ChristmasFairy;
     }
 
 

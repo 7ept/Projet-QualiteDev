@@ -21,3 +21,4 @@ public class Confectionery extends Building{
         }
     }
 }
+

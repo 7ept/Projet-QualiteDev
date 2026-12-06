@@ -1,7 +1,8 @@
 package com.santavillage.batiment;
 
 import com.santavillage.character.Character;
-import com.santavillage.character.PostalElves;
+import com.santavillage.character.PostalElf;
+
 
 public class PostOffice extends Building {
 
@@ -11,7 +12,7 @@ public class PostOffice extends Building {
 
     @Override
     protected boolean canAdmit(Character character) {
-        return character instanceof PostalElves;
+        return character instanceof PostalElf;
     }
 
 
