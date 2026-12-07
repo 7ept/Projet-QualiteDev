@@ -1,6 +1,7 @@
-package com.santavillage.event;
+package test;
 
 import com.santavillage.batiment.Building;
+import com.santavillage.event.BuildingEventManager;
 import com.santavillage.batiment.Cleanliness;
 import com.santavillage.character.Character;
 import org.junit.jupiter.api.Test;
@@ -31,7 +32,7 @@ class BuildingEventManagerTest {
 
         List<String> logs = manager.processRandomEvents(List.of(b), 1.0);
         assertEquals(1, logs.size());
-        assertNotEquals(Cleanliness.GOOD, b.getCleanliness());
+        assertTrue(b.isDirty());
     }
 
     @Test

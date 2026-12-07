@@ -21,14 +21,8 @@ public class BuildingEventManager extends AbstractEventManager<Building, Cleanli
 
     @Override
     protected String applyRandomEffect(Building building) {
-        int choice = random.nextInt(2);
-        if (choice == 0) {
-            building.degradeCleanliness();
-        } else {
-            building.makeDirty();
-        }
-
-        Cleanliness newState = building.getCleanliness();
+        building.makeDirty();
+        Cleanliness newState = building.isDirty() ? Cleanliness.BAD : Cleanliness.GOOD;
         currentStates.put(building, newState);
         return "état " + building.getClass().getSimpleName() + " " + newState;
     }
