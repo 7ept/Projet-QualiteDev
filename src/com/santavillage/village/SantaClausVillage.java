@@ -1,27 +1,29 @@
 package com.santavillage.village;
 import java.util.ArrayList;
+import java.util.List;
 
+import com.santavillage.batiment.Building;
 import com.santavillage.character.Santa;
 
 public class SantaClausVillage {
 
     private Santa santaClaus;
-    private int maximumSurface;
+    private double maximumSurface;
     private int maximumOccupancy;
-    private ArrayList<Building> currentBuildings;
+    private List<Building> currentBuildings;
 
-    public SantaClausVillage(Santa santaClaus, int maximumSurface, int maximumOccupancy) {
+    public SantaClausVillage(Santa santaClaus, double maximumSurface, int maximumOccupancy) {
         this.santaClaus = santaClaus;
         this.maximumSurface = maximumSurface;
         this.maximumOccupancy = maximumOccupancy;
-        this.currentBuildings = new ArrayList<Building>();
+        this.currentBuildings = new ArrayList<>();
     }
 
     public Santa getSantaClaus() {
         return this.santaClaus;
     }
 
-    public int getMaximumSurface() {
+    public double getMaximumSurface() {
         return this.maximumSurface;
     }
 
@@ -29,7 +31,7 @@ public class SantaClausVillage {
         return this.maximumOccupancy;
     }
 
-    public ArrayList<Building> getCurrentBuildings() {
+    public List<Building> getCurrentBuildings() {
         return this.currentBuildings;
     }
 
@@ -38,7 +40,7 @@ public class SantaClausVillage {
             return false;
         }
 
-        int currentSurface = 0;
+        double currentSurface = 0;
         for (int i = 0; i < this.currentBuildings.size(); i++) {
             currentSurface = currentSurface + this.currentBuildings.get(i).getSurface();
         }
@@ -58,7 +60,7 @@ public class SantaClausVillage {
     public int getPresentVillagePopulation() {
         int total = 0;
         for (int i = 0; i < this.currentBuildings.size(); i++) {
-            total = total + this.currentBuildings.get(i).getOccupancy();
+            total = total + this.currentBuildings.get(i).getCharacters().size();
         }
         return total;
     }
@@ -69,26 +71,7 @@ public class SantaClausVillage {
 
     public void showPopulationInAllBuildings() {
         for (int i = 0; i < this.currentBuildings.size(); i++) {
-            this.currentBuildings.get(i).showCharacteristics();
-        }
-    }
-
-    public int getMaximumOccupancy() {
-        return this.maximumOccupancy;
-    }
-
-    public int getMaximumSurface() {
-        return this.maximumSurface;
-    }
-
-    public void startSimulation() {
-        System.out.println("Simulation du village du Père Noël :");
-        System.out.println("Surface maximale : " + this.maximumSurface);
-        System.out.println("Capacité maximale : " + this.maximumOccupancy);
-        System.out.println("Population actuelle : " + this.getPresentVillagePopulation());
-        System.out.println("Bâtiments actuels :");
-        for (int i = 0; i < this.currentBuildings.size(); i++) {
-            this.currentBuildings.get(i).showCharacteristics();
+            this.currentBuildings.get(i).display();
         }
     }
 }
