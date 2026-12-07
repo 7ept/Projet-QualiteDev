@@ -1,6 +1,6 @@
 package test;
 
-import com.santavillage.Character.*;
+import com.santavillage.character.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
