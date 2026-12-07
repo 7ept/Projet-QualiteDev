@@ -1,0 +1,21 @@
+package com.santavillage.batiment;
+
+import com.santavillage.character.Character;
+import com.santavillage.character.ChristmasFairy;
+import com.santavillage.character.Goblin;
+
+public class Workshop extends Building {
+
+    public Workshop(double area, int capacity) {
+        super(80.0, 10);
+    }
+
+    protected boolean canAdmit(Character character) {
+        return character instanceof Goblin || character instanceof ChristmasFairy;
+    }
+
+
+    public void work() {
+        System.out.println(getCharacters().size() + " personnages fabriquent des jouets.");
+    }
+}
