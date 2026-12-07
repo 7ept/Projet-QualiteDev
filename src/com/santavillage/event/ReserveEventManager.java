@@ -1,10 +1,9 @@
 package com.santavillage.event;
-
-import com.santavillage.food.FoodReserve;
+import com.santavillage.batiment.Storehouse;
 import com.santavillage.food.FoodType;
 import java.util.Random;
 
-public class ReserveEventManager extends AbstractEventManager<FoodReserve, Integer> {
+public class ReserveEventManager extends AbstractEventManager<Storehouse, Integer> {
 
     public ReserveEventManager() {
         super();
@@ -20,14 +19,15 @@ public class ReserveEventManager extends AbstractEventManager<FoodReserve, Integ
     }
 
     @Override
-    protected String applyRandomEffect(FoodReserve reserve) {
+    protected String applyRandomEffect(Storehouse reserve) {
         FoodType[] types = FoodType.values();
         FoodType chosenType = types[random.nextInt(types.length)];
         int bonusAmount = 10 + random.nextInt(21);
-
-        reserve.addFood(chosenType, bonusAmount);
-        currentStates.put(reserve, bonusAmount);
-
-        return "réserve " + reserve.getName() + "+" + bonusAmount + " " + chosenType;
+        
+        if (reserve.store(chosenType, bonusAmount)) {
+            currentStates.put(reserve, bonusAmount);
+            return "réserve : +" + bonusAmount + " " + chosenType;
+        }
+        return "réserve pleine pour " + chosenType;
     }
 }
