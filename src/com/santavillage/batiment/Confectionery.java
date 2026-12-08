@@ -11,7 +11,7 @@ public class Confectionery extends Building {
 
     @Override
     protected boolean canAdmit(Character character) {
-        return true; // tous les personnages peuvent se restaurer
+        return true;
     }
 
     public void eat(FoodType food) {
