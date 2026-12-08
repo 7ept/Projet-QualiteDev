@@ -14,7 +14,6 @@ import com.santavillage.character.Creature;
 public class EncounterManager {
     private static final double SLEEPING_RISK_PROBABILITY = 0.25;
     private static final double NOISE_RISK_PROBABILITY = 0.5;
-    private static final double CREATURE_RISK_BONUS = 0.4;
     private static final int WITNESS_MAGIC_LOSS = 15;
 
     private final Random random;
@@ -41,12 +40,14 @@ public class EncounterManager {
             if (current == null) {
                 continue;
             }
-
+            
             if (isPredator(current)) {
                 predators.add(current);
             } else if (isHumanoid(current)) {
                 humanoids.add(current);
             }
+        }
+
 
             if (predators.isEmpty() || humanoids.isEmpty()) {
                 return EncounterResult.noEncounter();
@@ -59,10 +60,10 @@ public class EncounterManager {
                 double risk = baseProbability;
 
                 if (isNoisy) {
-                    baseProbability += NOISE_RISK_PROBABILITY;
+                    risk += NOISE_RISK_PROBABILITY;
                 }
                 if (target.isSleepy()) {
-                    baseProbability += SLEEPING_RISK_PROBABILITY;
+                    risk += SLEEPING_RISK_PROBABILITY;
 
                 }
                 risk = Math.min(1.0, risk);
@@ -84,9 +85,11 @@ public class EncounterManager {
             if (outcomes.isEmpty()) {
                 return EncounterResult.noEncounter();
             }
-            return new EncounterResult(outcomes, devouredCharacters, witnesses);
-        }
-    }
+            return new EncounterResult(outcomes, devouredCharacters, witnesses);}
+
+    
+        
+
 
     private boolean isPredator(Character character) {
         return character instanceof Creature && !isHumanoid(character);
@@ -96,3 +99,5 @@ public class EncounterManager {
         return character instanceof Humanoid;
     }
 }
+
+
