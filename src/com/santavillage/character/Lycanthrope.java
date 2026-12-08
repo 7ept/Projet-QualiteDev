@@ -5,16 +5,17 @@ public class Lycanthrope extends Creature implements FantasticBeing{
 
     private int strength;
     private int dominationFactor;
-    private DominationRank dominationRank;
-    private double impetuosity;
+    private Hierarchy dominationRank;
+    private int impetuosity;
     private AgeCategory ageCat;
-    private double level;
+    private int level;
     
-    public Lycanthrope(String name , Gender gender , int age , int magicBar , int strength , int domFactor , double impetuosity) {
+    public Lycanthrope(String name , Gender gender , int age , int magicBar , int strength , int domFactor , int impetuosity , Hierarchy dominationRank) {
         super(name , gender , age , magicBar);
         this.strength = strength;
         this.dominationFactor = domFactor;
         this.impetuosity = impetuosity;
+        this.dominationRank = dominationRank;
         if (age <= 17) {
             this.ageCat = AgeCategory.YOUNG;
         } if (age >= 18 && age < 30) {
@@ -22,7 +23,7 @@ public class Lycanthrope extends Creature implements FantasticBeing{
         } if (age >= 30) {
             this.ageCat = AgeCategory.OLD;
         }
-        this.level = this.ageCat.getAgeCatNb() + this.getStrength() + this.getDomFactor() + this.getDomRank(); 
+        this.level = this.ageCat.getAgeCatNb() + this.getStrength() + this.getDomFactor() + (dominationRank.getLevel() * this.getImpetuosity()); 
     }
 
     public int getStrength(){
@@ -33,7 +34,7 @@ public class Lycanthrope extends Creature implements FantasticBeing{
         return ageCat;
     }
 
-    public double getLevel(){
+    public int getLevel(){
         return level;
     }
 
@@ -41,11 +42,11 @@ public class Lycanthrope extends Creature implements FantasticBeing{
         return dominationFactor;
     }
 
-    public double getImpuosity(){
+    public int getImpetuosity(){
         return impetuosity;
     }
 
-    public DominationRank getDomRank(){
+    public Hierarchy getDomRank(){
         return dominationRank;
     }
 
@@ -59,16 +60,53 @@ public class Lycanthrope extends Creature implements FantasticBeing{
         "\nImpétuosité : " + this.impetuosity + 
         "\nFacteur de domination : " + this.dominationFactor + 
         "\nNiveau : " + this.level;
+        System.out.println(str);
+        return str;
     }
 
     public String scream(){
-        String str = this.name + "hurle de toutes ses forces !";
+        String str = this.name + " hurle de toutes ses forces !";
         System.out.println(str);
         return str;
     }
 
     public boolean hearScream(Building building , Lycanthrope lyc2){
-        if (building.getCharacters().contains(lyc2) && lyc2.scream() == lyc2.getName() + "hurle de toutes ses forces !") { return true; }
+        if (building.getCharacters().contains(lyc2) && lyc2.scream() == lyc2.getName() + "hurle de toutes ses forces !") { 
+            return true; 
+        } else {
+                return false;
+        }
+    }
+
+    public String transform(){
+        String str = "";
+        return str;
+    }
+
+    public boolean tryDomination(Lycanthrope cible){
+        int strengthAgresseur = this.impetuosity * this.strength;
+        int strengthVictime = cible.strength;
+        if (strengthAgresseur >= strengthVictime && !(cible.gender == Gender.Female && cible.dominationRank == Hierarchy.ALPHA)) {
+            if (this.level > cible.level || cible.dominationRank == Hierarchy.OMEGA) {
+                this.dominationFactor += 8;
+                cible.dominationFactor -= 9;
+                if (this.dominationRank.heDominates(cible.dominationRank)) {
+                    return true;
+                } else {
+                    Hierarchy temp = cible.dominationRank;
+                    cible.dominationRank = this.dominationRank;
+                    this.dominationRank = temp;
+                }
+            }
+        } else {
+            becomeAgressive(cible);
+        }
+    }
+
+    public boolean becomeAgressive(Lycanthrope cible){
+        this.dominationFactor += 8;
+        cible.dominationFactor -= 9;
+        return true;
     }
 
     @Override
