@@ -3,6 +3,7 @@ package com.santavillage.character;
 import com.santavillage.batiment.*;
 public class Lycanthrope extends Creature implements FantasticBeing{
 
+    private Pack pack;
     private int strength;
     private int dominationFactor;
     private Hierarchy dominationRank;
@@ -50,6 +51,16 @@ public class Lycanthrope extends Creature implements FantasticBeing{
         return dominationRank;
     }
 
+    public Pack setPack(Pack pack2){
+        this.pack = pack2;
+        return this.pack;
+    }
+
+    public Hierarchy setDomRank(Hierarchy dominationRank){
+        this.dominationRank = dominationRank;
+        return this.dominationRank;
+    }
+
     public String show(){
         String str = "Caractéristiques de " + this.name + 
         " : \nSexe : " + this.gender + 
@@ -90,17 +101,18 @@ public class Lycanthrope extends Creature implements FantasticBeing{
             if (this.level > cible.level || cible.dominationRank == Hierarchy.OMEGA) {
                 this.dominationFactor += 8;
                 cible.dominationFactor -= 9;
-                if (this.dominationRank.heDominates(cible.dominationRank)) {
-                    return true;
-                } else {
+                if (!this.dominationRank.heDominates(cible.dominationRank)) {
                     Hierarchy temp = cible.dominationRank;
-                    cible.dominationRank = this.dominationRank;
-                    this.dominationRank = temp;
-                }
+                    cible.setDomRank(this.dominationRank);
+                    this.setDomRank(temp);
+                } 
+                return true;
+            } else {
+                cible.becomeAgressive(this);
+                return false;
             }
-        } else {
-            becomeAgressive(cible);
         }
+        return false;  
     }
 
     public boolean becomeAgressive(Lycanthrope cible){
