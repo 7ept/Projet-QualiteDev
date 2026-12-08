@@ -5,4 +5,8 @@ public abstract class Humanoid extends Character {
         super(name, gender, age, magicBar);
     }
 
+    @Override
+    public boolean isHumanoid(){
+        return true;
+    }
 }
