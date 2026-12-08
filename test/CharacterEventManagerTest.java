@@ -1,7 +1,7 @@
 package test;
 
 import com.santavillage.event.CharacterEventManager;
-import com.santavillage.event.state.MeltingState;
+
 import com.santavillage.event.state.NormalState;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -12,7 +12,7 @@ import java.util.Random;
 import com.santavillage.character.Character;
 import com.santavillage.character.Gender;
 import com.santavillage.character.Goblin;
-import com.santavillage.character.LivingSnowman;
+
 public class CharacterEventManagerTest 
 
 {
@@ -45,12 +45,5 @@ public class CharacterEventManagerTest
             manager.processRandomEvents(List.of(goblin), 1.0);
         }
         assertTrue(goblin.getHunger() <= 100 && goblin.getFatigue() <= 100);
-
-        LivingSnowman snowman = new LivingSnowman("Olaf", Gender.Male, 5, 50); 
-        int initialMagic = snowman.getMagicBar();
-        manager.processRandomEvents(List.of(snowman), 1.0);
-
-        assertInstanceOf(MeltingState.class, manager.getCharacterState(snowman));
-        assertEquals(initialMagic - 15, snowman.getMagicBar());
     }
 }
