@@ -42,10 +42,10 @@ public class SantaClausVillage {
 
         double currentSurface = 0;
         for (int i = 0; i < this.currentBuildings.size(); i++) {
-            currentSurface = currentSurface + this.currentBuildings.get(i).getSurface();
+            currentSurface = currentSurface + this.currentBuildings.get(i).getArea();
         }
 
-        if (currentSurface + b.getSurface() > this.maximumSurface) {
+        if (currentSurface + b.getArea() > this.maximumSurface) {
             return false;
         }
 
