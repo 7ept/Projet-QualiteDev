@@ -1,25 +1,24 @@
 package com.santavillage.event;
 
-import java.util.HashSet;
 import java.util.Random;
-import java.util.Set;
 
-import com.santavillage.event.state.*;
-
+import com.santavillage.event.state.CharacterState;
 import com.santavillage.character.Entertainer;
 import com.santavillage.character.FantasticBeing;
-import com.santavillage.character.Lycanthrope;
-import com.santavillage.character.Worker;
 
+import com.santavillage.character.Worker;
+import com.santavillage.event.state.ExhaustedState;
 import com.santavillage.character.LivingSnowman;
 import com.santavillage.character.Character;
+import com.santavillage.event.state.HungryState;
+import com.santavillage.event.state.MeltingState;
+import com.santavillage.event.state.NormalState;
+import com.santavillage.event.state.PranksterState;
 
 public class CharacterEventManager extends AbstractEventManager<Character, CharacterState> {
     private static final int FATIGUE_WORK_REFUSAL_THRESHOLD = 75;
     private static final int PRANK_MAGIC_LOSS = 20;
     private static final int PRANK_FATIGUE_PENALTY = 15;
-
-    private final Set<Character> noisyCharacters = new HashSet<>();
 
     public CharacterEventManager() {
         super();
@@ -36,14 +35,14 @@ public class CharacterEventManager extends AbstractEventManager<Character, Chara
 
     @Override
     protected String applyRandomEffect(Character character) {
-        noisyCharacters.remove(character);
-        if (character instanceof LivingSnowman) {
+      
+        if (character instanceof LivingSnowman  &&random.nextDouble() < 0.25) {
             CharacterState melting = new MeltingState();
             currentStates.put(character, melting);
             character.updateMagicBar(-15);
             return formatLog(character, melting);
         }
-        int choice = random.nextInt(7);
+        int choice = random.nextInt(8);
         CharacterState nextState;
         switch (choice) {
             case 0:
@@ -60,7 +59,6 @@ public class CharacterEventManager extends AbstractEventManager<Character, Chara
                 int prankFatigue = Math.min(100, character.getFatigue() + PRANK_FATIGUE_PENALTY);
                 character.setFatigue(prankFatigue);
                 character.updateMagicBar(-PRANK_MAGIC_LOSS);
-                noisyCharacters.add(character);
                 nextState = new PranksterState();
                 break;
             case 3:
@@ -95,9 +93,6 @@ public class CharacterEventManager extends AbstractEventManager<Character, Chara
             case 5:
                 if (character instanceof FantasticBeing fantasticBeing) {
                     String fantasticAction = fantasticBeing.beFantastic();
-                    if (character instanceof Lycanthrope) {
-                        noisyCharacters.add(character);
-                    }
                     nextState = new NormalState();
                     currentStates.put(character, nextState);
                     return fantasticAction + "  " + formatLog(character, nextState);
@@ -105,6 +100,8 @@ public class CharacterEventManager extends AbstractEventManager<Character, Chara
                 nextState = new NormalState();
                 currentStates.put(character, nextState);
                 return character.getName() + " émet : " + character.makeSound();
+            case 6:
+                return character.getName() + " ne fait rien ce tour-ci.";
 
             default:
                 nextState = new NormalState();

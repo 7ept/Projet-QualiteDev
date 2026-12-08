@@ -45,12 +45,5 @@ public class CharacterEventManagerTest
             manager.processRandomEvents(List.of(goblin), 1.0);
         }
         assertTrue(goblin.getHunger() <= 100 && goblin.getFatigue() <= 100);
-
-        LivingSnowman snowman = new LivingSnowman("Olaf", Gender.Male, 5, 50); 
-        int initialMagic = snowman.getMagicBar();
-        manager.processRandomEvents(List.of(snowman), 1.0);
-
-        assertInstanceOf(MeltingState.class, manager.getCharacterState(snowman));
-        assertEquals(initialMagic - 15, snowman.getMagicBar());
     }
 }
