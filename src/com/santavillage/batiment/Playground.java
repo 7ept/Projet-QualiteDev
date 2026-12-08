@@ -2,7 +2,7 @@ package com.santavillage.batiment;
 
 import com.santavillage.character.Character;
 
-public class Playground extends Building{
+public class Playground extends Building implements EntertainmentPlace{
 
     public Playground(double area, int capacity) {
         super(area, capacity);
@@ -21,6 +21,7 @@ public class Playground extends Building{
         degradeCleanliness();
     }
 
+    @Override
     public void entertain() {
         System.out.println(getCharacters().size() + " personnages jouent.");
     }

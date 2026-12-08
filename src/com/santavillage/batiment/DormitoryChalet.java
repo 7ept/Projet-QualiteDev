@@ -4,7 +4,7 @@ import com.santavillage.character.Character;
 import com.santavillage.character.Gender;
 import com.santavillage.character.Humanoid;
 
-public class DormitoryChalet extends Building {
+public class DormitoryChalet extends Building implements RestPlace{
 
     public DormitoryChalet(double area, int capacity) {
         super(40.0, 4);
@@ -13,7 +13,7 @@ public class DormitoryChalet extends Building {
     @Override
     protected boolean canAdmit(Character character) {
 
-        if (!(character instanceof Humanoid)) return false;
+        if (!(character.isHumanoid())) return false;
 
         if (!getCharacters().isEmpty()) {
             Gender occupantsGender = getCharacters().get(0).getGender();
@@ -22,6 +22,7 @@ public class DormitoryChalet extends Building {
         return true;
     }
 
+    @Override
     public void rest() {
         for (Character character : getCharacters()) {
             character.goesToRest(true);

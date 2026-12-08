@@ -3,7 +3,7 @@ package com.santavillage.batiment;
 import com.santavillage.character.Character;
 import com.santavillage.character.PostalElf;
 
-public class PostOffice extends Building {
+public class PostOffice extends Building implements WorkPlace {
 
     public PostOffice(double area, int capacity) {
         super(area, capacity);
@@ -11,9 +11,10 @@ public class PostOffice extends Building {
 
     @Override
     protected boolean canAdmit(Character character) {
-        return character instanceof PostalElf; // elfes postiers uniquement
+        return character.getClass() == PostalElf.class;
     }
 
+    @Override
     public void work() {
         System.out.println(getCharacters().size() + " elfes trient le courrier.");
     }
