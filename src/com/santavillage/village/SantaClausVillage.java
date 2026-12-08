@@ -74,4 +74,9 @@ public class SantaClausVillage {
             this.currentBuildings.get(i).display();
         }
     }
+
+    public static void main(String[] args) {
+    Simulation simulation = new Simulation();
+    simulation.run();
+    }
 }
