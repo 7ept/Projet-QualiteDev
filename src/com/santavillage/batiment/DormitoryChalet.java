@@ -7,7 +7,7 @@ import com.santavillage.character.Humanoid;
 public class DormitoryChalet extends Building implements RestPlace{
 
     public DormitoryChalet(double area, int capacity) {
-        super(40.0, 4);
+        super(area, capacity);
     }
 
     @Override

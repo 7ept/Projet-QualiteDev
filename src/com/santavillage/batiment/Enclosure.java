@@ -7,7 +7,7 @@ public class Enclosure extends Building implements RestPlace {
 
 
     public Enclosure(double area, int capacity) {
-        super(40, 4);
+        super(area, capacity);
     }
 
     @Override
