@@ -1,7 +1,7 @@
 package test;
 
 import com.santavillage.event.CharacterEventManager;
-import com.santavillage.event.state.MeltingState;
+
 import com.santavillage.event.state.NormalState;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -12,7 +12,7 @@ import java.util.Random;
 import com.santavillage.character.Character;
 import com.santavillage.character.Gender;
 import com.santavillage.character.Goblin;
-import com.santavillage.character.LivingSnowman;
+
 public class CharacterEventManagerTest 
 
 {
