@@ -62,6 +62,14 @@ public abstract class Character {
         return magicBar;
     }
 
+
+    public boolean isHumanoid(){
+        return false;
+    }
+
+    public boolean isCreature(){
+        return false;
+    }
     public String makeSound(){
         String str = this.name + " a fait un son !";
         System.out.println(str);

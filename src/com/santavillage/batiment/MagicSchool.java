@@ -2,7 +2,7 @@ package com.santavillage.batiment;
 
 import com.santavillage.character.Character;
 
-public class MagicSchool extends Building{
+public class MagicSchool extends Building implements EntertainmentPlace{
 
     public MagicSchool(double area, int capacity) {
         super(area, capacity);
@@ -14,7 +14,8 @@ public class MagicSchool extends Building{
     }
 
 
-    public void study() {
+    @Override
+    public void entertain() {
         System.out.println(getCharacters().size() +" élèves qui apprennent à se comporter en créatures fantastiques.");
     }
 }

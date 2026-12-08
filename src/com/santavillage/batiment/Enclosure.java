@@ -3,17 +3,17 @@ package com.santavillage.batiment;
 import com.santavillage.character.Character;
 import com.santavillage.character.Creature;
 
-public class Enclosure extends Building {
+public class Enclosure extends Building implements RestPlace {
 
 
     public Enclosure(double area, int capacity) {
-        super(40, 4);
+        super(area, capacity);
     }
 
     @Override
     protected boolean canAdmit(Character character) {
 
-        if (!(character instanceof Creature)) return false;
+        if (!(character.isCreature())) return false;
 
         if (!getCharacters().isEmpty()) {
             return getCharacters().get(0).getClass() == character.getClass();
@@ -21,6 +21,7 @@ public class Enclosure extends Building {
         return true;
     }
 
+    @Override
     public void rest() {
         for (Character character : getCharacters()) {
             character.goesToRest(true);

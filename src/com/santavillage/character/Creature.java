@@ -5,4 +5,8 @@ public abstract class Creature extends Character {
         super(name, gender, age, magicBar);
     }
 
+    @Override
+    public boolean isCreature(){
+        return true;
+    }
 }
