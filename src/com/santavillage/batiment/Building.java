@@ -18,6 +18,18 @@ public abstract class Building {
         this.cleanliness = Cleanliness.GOOD;
     }
 
+    public double getArea() {
+        return area;
+    }
+
+    public Cleanliness getCleanliness() {
+        return cleanliness;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
 
     protected abstract boolean canAdmit(Character character);
 
@@ -65,10 +77,10 @@ public abstract class Building {
 
     public void display() {
         System.out.println(getClass().getSimpleName()
-                + " | superficie : " + area + " m²"
-                + " | capacité : " + capacity
+                + " | superficie : " + getArea() + " m²"
+                + " | capacité : " + getCapacity()
                 + " | ouvert : " + isOpen()
-                + " | propreté : " + cleanliness
+                + " | propreté : " + getCleanliness()
                 + " | présents : " + characters.size());
         for (Character c : characters) {
             System.out.println("  - " + c.getName()
