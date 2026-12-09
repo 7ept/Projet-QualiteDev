@@ -10,6 +10,7 @@ public class Lycanthrope extends Creature implements FantasticBeing{
     private int impetuosity;
     private AgeCategory ageCat;
     private int level;
+    private boolean lostAlphaChallenge;
     
     public Lycanthrope(String name , Gender gender , int age , int magicBar , int strength , int domFactor , int impetuosity , Hierarchy dominationRank) {
         super(name , gender , age , magicBar);
@@ -61,6 +62,29 @@ public class Lycanthrope extends Creature implements FantasticBeing{
         return this.dominationRank;
     }
 
+    public boolean isLone(){
+        return pack == null;
+    }
+
+    public void loseAlphaChallenge(){
+        if(dominationRank != null){
+            lostAlphaChallenge = true;
+        }
+    }
+
+    public boolean canBecomeLone(){
+        return pack != null && (dominationRank == Hierarchy.OMEGA || lostAlphaChallenge);
+    }
+
+    public boolean becomeLone(){
+        if (!canBecomeLone()) return false;
+        pack.removeMember(this);
+        this.pack = null;
+        this.dominationRank = null;
+        this.lostAlphaChallenge = false;
+        System.out.println(name + "devient solitaire");
+        return true;
+    }
     public String show(){
         String str = "Caractéristiques de " + this.name + 
         " : \nSexe : " + this.gender + 
@@ -95,6 +119,10 @@ public class Lycanthrope extends Creature implements FantasticBeing{
     }
 
     public boolean tryDomination(Lycanthrope cible){
+        if(this.dominationRank == null || cible.dominationRank == null){
+            return false;
+        }
+        boolean alphaChallenge = cible.dominationRank == Hierarchy.ALPHA && cible.gender == Gender.Male && this.gender == Gender.Male && this.pack == cible.pack;
         int strengthAgresseur = this.impetuosity * this.strength;
         int strengthVictime = cible.strength;
         if (strengthAgresseur >= strengthVictime && !(cible.gender == Gender.Female && cible.dominationRank == Hierarchy.ALPHA)) {
@@ -109,10 +137,12 @@ public class Lycanthrope extends Creature implements FantasticBeing{
                 return true;
             } else {
                 cible.becomeAgressive(this);
+                if (alphaChallenge) loseAlphaChallenge();
                 return false;
             }
         }
-        return false;  
+        if (alphaChallenge) loseAlphaChallenge();
+        return false;
     }
 
     public boolean becomeAgressive(Lycanthrope cible){

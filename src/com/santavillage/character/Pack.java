@@ -24,13 +24,14 @@ public class Pack {
         if (!this.members.contains(l)) {
             this.members.add(l);
             l.setPack(this);
+            l.setDomRank(Hierarchy.OMEGA);
         }
     }
 
     public void removeMember(Lycanthrope l) {
         if (this.members.remove(l)) {
             l.setPack(null);
-            l.setDomRank(Hierarchy.OMEGA);
+            l.setDomRank(null);
         }
     }
 
