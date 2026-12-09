@@ -1,5 +1,5 @@
 package com.santavillage.character;
-
+import java.util.Random;
 import com.santavillage.batiment.*;
 public class Lycanthrope extends Creature implements FantasticBeing{
 
@@ -10,6 +10,7 @@ public class Lycanthrope extends Creature implements FantasticBeing{
     private int impetuosity;
     private AgeCategory ageCat;
     private int level;
+    private boolean isTransformed = false;
     private boolean lostAlphaChallenge;
     
     public Lycanthrope(String name , Gender gender , int age , int magicBar , int strength , int domFactor , int impetuosity , Hierarchy dominationRank) {
@@ -114,7 +115,20 @@ public class Lycanthrope extends Creature implements FantasticBeing{
     }
 
     public String transform(){
-        String str = "";
+        Random rng = new Random();
+        boolean wasAlphaMale = this.dominationRank == Hierarchy.ALPHA && this.gender == Gender.Male;
+        String str = this.name + " se transforme en humain !";
+        this.isTransformed = true;
+        int chancesToLeavePack = Math.max(10,80- this.level);
+        boolean wasAlphaFemale = this.dominationRank == Hierarchy.ALPHA && this.gender == Gender.Female;
+        
+        
+        if (this.pack != null && rng.nextInt(100) < chancesToLeavePack) {
+            this.pack.removeMember(this);
+            if (wasAlphaMale||wasAlphaFemale) {
+               this.pack.createAlphaCouple();
+            }
+        }
         return str;
     }
 
