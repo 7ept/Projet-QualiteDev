@@ -36,6 +36,10 @@ public class Lycanthrope extends Creature implements FantasticBeing{
         return ageCat;
     }
 
+    public Pack getPack(){
+        return pack;
+    }
+
     public int getLevel(){
         return level;
     }
@@ -99,18 +103,10 @@ public class Lycanthrope extends Creature implements FantasticBeing{
         return str;
     }
 
-    public String scream(){
-        String str = this.name + " hurle de toutes ses forces !";
-        System.out.println(str);
-        return str;
-    }
-
-    public boolean hearScream(Building building , Lycanthrope lyc2){
-        if (building.getCharacters().contains(lyc2) && lyc2.scream() == lyc2.getName() + "hurle de toutes ses forces !") { 
-            return true; 
-        } else {
-                return false;
-        }
+    public Howl scream(Howls precision){
+        Howl scream = new Howl(this, precision);
+        scream.show();
+        return scream;
     }
 
     public String transform(){

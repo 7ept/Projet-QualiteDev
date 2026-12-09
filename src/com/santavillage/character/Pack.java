@@ -37,7 +37,7 @@ public class Pack {
 
     public void packScream() {
         for (Lycanthrope l : members) {
-            l.scream();
+            l.scream(Howls.APPARTENANCE);
         }
     }
 
