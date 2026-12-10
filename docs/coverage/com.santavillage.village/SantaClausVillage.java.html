@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SantaClausVillage.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.santavillage.village</a> &gt; <span class="el_source">SantaClausVillage.java</span></div><h1>SantaClausVillage.java</h1><pre class="source lang-java linenums">package com.santavillage.village;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.santavillage.building.Building;
+import com.santavillage.building.PostOffice;
+import com.santavillage.building.ToyShop;
+import com.santavillage.building.Workshop;
+import com.santavillage.character.*;
+
+
+public class SantaClausVillage {
+
+    private Santa santaClaus;
+    private double maximumSurface;
+    private int maximumOccupancy;
+    private List&lt;Building&gt; currentBuildings;
+    // à faire une liste de createurs et d'humanoïdes
+
+<span class="nc" id="L20">    public SantaClausVillage(Santa santaClaus, double maximumSurface, int maximumOccupancy) {</span>
+<span class="nc" id="L21">        this.santaClaus = santaClaus;</span>
+<span class="nc" id="L22">        this.maximumSurface = maximumSurface;</span>
+<span class="nc" id="L23">        this.maximumOccupancy = maximumOccupancy;</span>
+<span class="nc" id="L24">        this.currentBuildings = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L25">    }</span>
+
+    public Santa getSantaClaus() {
+<span class="nc" id="L28">        return this.santaClaus;</span>
+    }
+
+    public double getMaximumSurface() {
+<span class="nc" id="L32">        return this.maximumSurface;</span>
+    }
+
+    public int getMaximumOccupancy() {
+<span class="nc" id="L36">        return this.maximumOccupancy;</span>
+    }
+
+    public List&lt;Building&gt; getCurrentBuildings() {
+<span class="nc" id="L40">        return this.currentBuildings;</span>
+    }
+
+    public boolean addBuilding(Building b) {
+<span class="nc bnc" id="L44" title="All 2 branches missed.">        if (b == null) {</span>
+<span class="nc" id="L45">            return false;</span>
+        }
+
+<span class="nc" id="L48">        double currentSurface = 0;</span>
+<span class="nc bnc" id="L49" title="All 2 branches missed.">        for (int i = 0; i &lt; this.currentBuildings.size(); i++) {</span>
+<span class="nc" id="L50">            currentSurface = currentSurface + this.currentBuildings.get(i).getArea();</span>
+        }
+
+<span class="nc bnc" id="L53" title="All 2 branches missed.">        if (currentSurface + b.getArea() &gt; this.maximumSurface) {</span>
+<span class="nc" id="L54">            return false;</span>
+        }
+
+<span class="nc" id="L57">        this.currentBuildings.add(b);</span>
+<span class="nc" id="L58">        return true;</span>
+    }
+
+    public boolean removeBuilding(Building b) {
+<span class="nc" id="L62">        return this.currentBuildings.remove(b);</span>
+    }
+
+    public int getPresentVillagePopulation() {
+<span class="nc" id="L66">        int total = 0;</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">        for (int i = 0; i &lt; this.currentBuildings.size(); i++) {</span>
+<span class="nc" id="L68">            total = total + this.currentBuildings.get(i).getCharacters().size();</span>
+        }
+<span class="nc" id="L70">        return total;</span>
+    }
+
+    public void showPresentVillagePopulation() {
+<span class="nc" id="L74">        System.out.println(&quot;Population du village : &quot; + this.getPresentVillagePopulation());</span>
+<span class="nc" id="L75">    }</span>
+
+    public void showPopulationInAllBuildings() {
+<span class="nc bnc" id="L78" title="All 2 branches missed.">        for (int i = 0; i &lt; this.currentBuildings.size(); i++) {</span>
+<span class="nc" id="L79">            this.currentBuildings.get(i).display();</span>
+        }
+<span class="nc" id="L81">    }</span>
+
+    public static void main(String[] args) {
+<span class="nc" id="L84">        Santa santa = new Santa(&quot;Père Noël&quot;, Gender.Male, 1000, 100);</span>
+<span class="nc" id="L85">        Goblin goblin = new Goblin(&quot;Mathiew&quot;, Gender.Male, 120, 50);</span>
+<span class="nc" id="L86">        SantaClausVillage village = new SantaClausVillage(santa, 1000.0, 100);</span>
+<span class="nc" id="L87">        village.addBuilding(new Workshop(50.0, 10));</span>
+<span class="nc" id="L88">        village.addBuilding(new ToyShop(50.0, 10));</span>
+<span class="nc" id="L89">        village.addBuilding(new PostOffice(40.0, 8));</span>
+
+
+<span class="nc" id="L92">        Simulation simulation = new Simulation(village, 5, 1);</span>
+<span class="nc" id="L93">        simulation.startSimulation();</span>
+
+<span class="nc" id="L95">     }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

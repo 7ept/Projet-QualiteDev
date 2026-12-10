@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Lycanthrope.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.santavillage.character</a> &gt; <span class="el_source">Lycanthrope.java</span></div><h1>Lycanthrope.java</h1><pre class="source lang-java linenums">package com.santavillage.character;
+import java.util.Random;
+import com.santavillage.building.*;
+
+public class Lycanthrope extends Creature implements FantasticBeing{
+
+    private Pack pack;
+    private int strength;
+    private int dominationFactor;
+    private Hierarchy dominationRank;
+    private int impetuosity;
+    private AgeCategory ageCat;
+    private int level;
+<span class="fc" id="L14">    private boolean isTransformed = false;</span>
+    private boolean lostAlphaChallenge;
+    
+    public Lycanthrope(String name , Gender gender , int age , int magicBar , int strength , int domFactor , int impetuosity , Hierarchy dominationRank, Pack pack) {
+<span class="fc" id="L18">        super(name , gender , age , magicBar);</span>
+<span class="fc" id="L19">        this.strength = strength;</span>
+<span class="fc" id="L20">        this.pack = pack;</span>
+<span class="fc" id="L21">        this.dominationFactor = domFactor;</span>
+<span class="fc" id="L22">        this.impetuosity = impetuosity;</span>
+<span class="fc" id="L23">        this.dominationRank = dominationRank;</span>
+<span class="fc bfc" id="L24" title="All 2 branches covered.">        if (age &lt;= 17) {</span>
+<span class="fc" id="L25">            this.ageCat = AgeCategory.YOUNG;</span>
+<span class="fc bfc" id="L26" title="All 4 branches covered.">        } if (age &gt;= 18 &amp;&amp; age &lt; 30) {</span>
+<span class="fc" id="L27">            this.ageCat = AgeCategory.ADULT;</span>
+<span class="fc bfc" id="L28" title="All 2 branches covered.">        } if (age &gt;= 30) {</span>
+<span class="fc" id="L29">            this.ageCat = AgeCategory.OLD;</span>
+        }
+<span class="fc" id="L31">        this.level = this.ageCat.getAgeCategoryValue() + this.getStrength() + this.getDomFactor() + (dominationRank.getLevel() * this.getImpetuosity());</span>
+<span class="fc" id="L32">    }</span>
+
+    public int getStrength(){
+<span class="fc" id="L35">        return strength;</span>
+    }
+
+    public AgeCategory getAgeCat(){
+<span class="fc" id="L39">        return ageCat;</span>
+    }
+
+    public Pack getPack(){
+<span class="fc" id="L43">        return pack;</span>
+    }
+
+    public int getLevel(){
+<span class="fc" id="L47">        return level;</span>
+    }
+
+    public int getDomFactor(){
+<span class="fc" id="L51">        return dominationFactor;</span>
+    }
+
+    public int getImpetuosity(){
+<span class="fc" id="L55">        return impetuosity;</span>
+    }
+
+    public Hierarchy getDomRank(){
+<span class="fc" id="L59">        return dominationRank;</span>
+    }
+
+    public Pack setPack(Pack pack2){
+<span class="fc" id="L63">        this.pack = pack2;</span>
+<span class="fc" id="L64">        return this.pack;</span>
+    }
+
+    public Hierarchy setDomRank(Hierarchy dominationRank){
+<span class="fc" id="L68">        this.dominationRank = dominationRank;</span>
+<span class="fc" id="L69">        return this.dominationRank;</span>
+    }
+
+    public boolean isLone(){
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        return pack == null;</span>
+    }
+
+    public void loseAlphaChallenge(){
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">        if(dominationRank != null){</span>
+<span class="fc" id="L78">            lostAlphaChallenge = true;</span>
+        }
+<span class="fc" id="L80">    }</span>
+
+    public boolean canBecomeLone(){
+<span class="pc bpc" id="L83" title="2 of 6 branches missed.">        return pack != null &amp;&amp; (dominationRank == Hierarchy.OMEGA || lostAlphaChallenge);</span>
+    }
+
+    public boolean becomeLone(){
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">        if (!canBecomeLone()) return false;</span>
+<span class="fc" id="L88">        pack.removeMember(this);</span>
+<span class="fc" id="L89">        this.pack = null;</span>
+<span class="fc" id="L90">        this.dominationRank = null;</span>
+<span class="fc" id="L91">        this.lostAlphaChallenge = false;</span>
+<span class="fc" id="L92">        System.out.println(name + &quot;devient solitaire&quot;);</span>
+<span class="fc" id="L93">        return true;</span>
+    }
+    public String show(){
+<span class="fc" id="L96">        String str = &quot;Caractéristiques de &quot; + this.name + </span>
+        &quot; : \nSexe : &quot; + this.gender + 
+        &quot;\nAge : &quot; + this.age + 
+        &quot;\nCatégorie age : &quot; + this.ageCat + 
+        &quot;\nBarre de magie : &quot; + this.magicBar + 
+        &quot;\nForce : &quot; + this.strength + 
+        &quot;\nImpétuosité : &quot; + this.impetuosity + 
+        &quot;\nFacteur de domination : &quot; + this.dominationFactor + 
+        &quot;\nNiveau : &quot; + this.level;
+<span class="fc" id="L105">        System.out.println(str);</span>
+<span class="fc" id="L106">        return str;</span>
+    }
+
+    public Howl scream(Howls precision){
+<span class="fc" id="L110">        Howl scream = new Howl(this, precision);</span>
+<span class="fc" id="L111">        scream.show();</span>
+<span class="fc" id="L112">        return scream;</span>
+    }
+
+    public String transform(){
+<span class="fc" id="L116">        Random rng = new Random();</span>
+<span class="pc bpc" id="L117" title="3 of 4 branches missed.">        boolean wasAlphaMale = this.dominationRank == Hierarchy.ALPHA &amp;&amp; this.gender == Gender.Male;</span>
+<span class="fc" id="L118">        String str = this.name + &quot; se transforme en humain !&quot;;</span>
+<span class="fc" id="L119">        this.isTransformed = true;</span>
+<span class="fc" id="L120">        int chancesToLeavePack = Math.max(10,80- this.level);</span>
+<span class="pc bpc" id="L121" title="3 of 4 branches missed.">        boolean wasAlphaFemale = this.dominationRank == Hierarchy.ALPHA &amp;&amp; this.gender == Gender.Female;</span>
+        
+        
+<span class="pc bpc" id="L124" title="3 of 4 branches missed.">        if (this.pack != null &amp;&amp; rng.nextInt(100) &lt; chancesToLeavePack) {</span>
+<span class="nc" id="L125">            this.pack.removeMember(this);</span>
+<span class="nc bnc" id="L126" title="All 4 branches missed.">            if (wasAlphaMale||wasAlphaFemale) {</span>
+<span class="nc" id="L127">               this.pack.createAlphaCouple();</span>
+            }
+        }
+<span class="fc" id="L130">        return str;</span>
+    }
+
+    public boolean tryDomination(Lycanthrope target){
+<span class="pc bpc" id="L134" title="2 of 4 branches missed.">        if(this.dominationRank == null || target.dominationRank == null){</span>
+<span class="nc" id="L135">            return false;</span>
+        }
+<span class="pc bpc" id="L137" title="3 of 8 branches missed.">        boolean alphaChallenge = target.dominationRank == Hierarchy.ALPHA &amp;&amp; target.gender == Gender.Male &amp;&amp; this.gender == Gender.Male &amp;&amp; this.pack == target.pack;</span>
+<span class="fc" id="L138">        int aggressorStrength = this.impetuosity * this.strength;</span>
+<span class="fc" id="L139">        int targetStrength = target.strength;</span>
+<span class="pc bpc" id="L140" title="3 of 6 branches missed.">        if (aggressorStrength &gt;= targetStrength &amp;&amp; !(target.gender == Gender.Female &amp;&amp; target.dominationRank == Hierarchy.ALPHA)) {</span>
+<span class="pc bpc" id="L141" title="2 of 4 branches missed.">            if (this.level &gt; target.level || target.dominationRank == Hierarchy.OMEGA) {</span>
+<span class="fc" id="L142">                this.dominationFactor += 8;</span>
+<span class="fc" id="L143">                target.dominationFactor -= 9;</span>
+<span class="pc bpc" id="L144" title="1 of 2 branches missed.">                if (!this.dominationRank.heDominates(target.dominationRank)) {</span>
+<span class="nc" id="L145">                    Hierarchy temp = target.dominationRank;</span>
+<span class="nc" id="L146">                    target.setDomRank(this.dominationRank);</span>
+<span class="nc" id="L147">                    this.setDomRank(temp);</span>
+                } 
+<span class="fc" id="L149">                return true;</span>
+            } else {
+<span class="nc" id="L151">                target.becomeAggressive(this);</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">                if (alphaChallenge) loseAlphaChallenge();</span>
+<span class="nc" id="L153">                return false;</span>
+            }
+        }
+<span class="pc bpc" id="L156" title="1 of 2 branches missed.">        if (alphaChallenge) loseAlphaChallenge();</span>
+<span class="fc" id="L157">        return false;</span>
+    }
+
+    public boolean becomeAggressive(Lycanthrope target){
+<span class="fc" id="L161">        this.dominationFactor += 8;</span>
+<span class="fc" id="L162">        target.dominationFactor -= 9;</span>
+<span class="fc" id="L163">        return true;</span>
+    }
+
+    @Override
+    public String beFantastic() {
+<span class="fc" id="L168">        updateMagicBar(21);</span>
+<span class="fc" id="L169">        String str = this.name + &quot; montre ses crocs !&quot;;</span>
+<span class="fc" id="L170">        System.out.println(str);</span>
+<span class="fc" id="L171">        return str;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

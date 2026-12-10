@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CharacterEventManager.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.santavillage.event</a> &gt; <span class="el_source">CharacterEventManager.java</span></div><h1>CharacterEventManager.java</h1><pre class="source lang-java linenums">package com.santavillage.event;
+
+import java.util.Random;
+
+import com.santavillage.event.state.CharacterState;
+import com.santavillage.character.Entertainer;
+import com.santavillage.character.FantasticBeing;
+
+import com.santavillage.character.Worker;
+import com.santavillage.event.state.ExhaustedState;
+import com.santavillage.character.LivingSnowman;
+import com.santavillage.character.PostalElf;
+import com.santavillage.character.Character;
+import com.santavillage.event.state.HungryState;
+import com.santavillage.event.state.MeltingState;
+import com.santavillage.event.state.NormalState;
+import com.santavillage.event.state.PranksterState;
+
+public class CharacterEventManager extends AbstractEventManager&lt;Character, CharacterState&gt; {
+    private static final int FATIGUE_WORK_REFUSAL_THRESHOLD = 75;
+    private static final int PRANK_MAGIC_LOSS = 20;
+    private static final int PRANK_FATIGUE_PENALTY = 15;
+
+    public CharacterEventManager() {
+<span class="nc" id="L25">        super();</span>
+<span class="nc" id="L26">    }</span>
+
+    public CharacterEventManager(Random random) {
+<span class="fc" id="L29">        super(random);</span>
+<span class="fc" id="L30">    }</span>
+
+    @Override
+    protected CharacterState getDefaultState() {
+<span class="fc" id="L34">        return new NormalState();</span>
+    }
+
+    @Override
+    protected String applyRandomEffect(Character character) {
+      
+<span class="pc bpc" id="L40" title="3 of 4 branches missed.">        if (character instanceof LivingSnowman  &amp;&amp;random.nextDouble() &lt; 0.25) {</span>
+<span class="nc" id="L41">            CharacterState melting = new MeltingState();</span>
+<span class="nc" id="L42">            currentStates.put(character, melting);</span>
+<span class="nc" id="L43">            character.updateMagicBar(-15);</span>
+<span class="nc" id="L44">            return formatLog(character, melting);</span>
+        }
+<span class="fc" id="L46">        int choice = random.nextInt(8);</span>
+        CharacterState nextState;
+<span class="fc bfc" id="L48" title="All 8 branches covered.">        switch (choice) {</span>
+            case 0:
+<span class="fc" id="L50">                int newHunger = Math.min(100, character.getHunger() + 20);</span>
+<span class="fc" id="L51">                character.setHunger(newHunger);</span>
+<span class="fc" id="L52">                nextState = new HungryState(newHunger);</span>
+<span class="fc" id="L53">                break;</span>
+            case 1:
+<span class="fc" id="L55">                int newFatigue = Math.min(100, character.getFatigue() + 20);</span>
+<span class="fc" id="L56">                character.setFatigue(newFatigue);</span>
+<span class="fc" id="L57">                nextState = new ExhaustedState(newFatigue);</span>
+<span class="fc" id="L58">                break;</span>
+            case 2:
+<span class="fc" id="L60">                int prankFatigue = Math.min(100, character.getFatigue() + PRANK_FATIGUE_PENALTY);</span>
+<span class="fc" id="L61">                character.setFatigue(prankFatigue);</span>
+<span class="fc" id="L62">                character.updateMagicBar(-PRANK_MAGIC_LOSS);</span>
+<span class="pc bpc" id="L63" title="1 of 2 branches missed.">                if (character instanceof PostalElf) {</span>
+<span class="nc" id="L64">                    nextState = new PranksterState(&quot;fatigué&quot;);    </span>
+                }
+                else
+                {
+<span class="fc" id="L68">                    nextState = new  NormalState();</span>
+                }
+<span class="fc" id="L70">                break;</span>
+            case 3:
+<span class="pc bpc" id="L72" title="1 of 2 branches missed.">                if (character instanceof Worker worker) {</span>
+<span class="pc bpc" id="L73" title="1 of 2 branches missed.">                    if (character.getFatigue() &gt;= FATIGUE_WORK_REFUSAL_THRESHOLD) {</span>
+<span class="nc" id="L74">                        character.updateMagicBar(-10);</span>
+<span class="nc bnc" id="L75" title="All 2 branches missed.">                        if (character instanceof PostalElf) </span>
+                        {
+<span class="nc" id="L77">                            nextState = new PranksterState(&quot; fait grève &quot;);    </span>
+                        }
+                        else
+                        {
+<span class="nc" id="L81">                            nextState = new  ExhaustedState(character.getFatigue());</span>
+                        }
+<span class="nc" id="L83">                        currentStates.put(character, nextState);</span>
+<span class="nc" id="L84">                        return character.getName() + &quot; est trop fatigué et fait grève ! | &quot;</span>
+<span class="nc" id="L85">                        + formatLog(character, nextState);</span>
+                    }
+<span class="fc" id="L87">                    String workAction = worker.work();</span>
+<span class="fc" id="L88">                    nextState = new ExhaustedState(character.getFatigue());</span>
+<span class="fc" id="L89">                    currentStates.put(character, nextState);</span>
+<span class="fc" id="L90">                    return workAction + &quot; &quot; + formatLog(character, nextState);</span>
+                }
+<span class="nc" id="L92">                nextState = new NormalState();</span>
+<span class="nc" id="L93">                currentStates.put(character, nextState);</span>
+<span class="nc" id="L94">                return character.getName() + &quot; émet : &quot; + character.makeSound();</span>
+
+            case 4:
+<span class="pc bpc" id="L97" title="1 of 2 branches missed.">                if (character instanceof Entertainer entertainer) {</span>
+<span class="fc" id="L98">                    String entertainAction = entertainer.entertain();</span>
+<span class="fc" id="L99">                    nextState = new NormalState();</span>
+<span class="fc" id="L100">                    currentStates.put(character, nextState);</span>
+<span class="fc" id="L101">                    return entertainAction + &quot;  &quot; + formatLog(character, nextState);</span>
+                }
+<span class="nc" id="L103">                nextState = new NormalState();</span>
+<span class="nc" id="L104">                currentStates.put(character, nextState);</span>
+<span class="nc" id="L105">                return character.getName() + &quot; émet : &quot; + character.makeSound();</span>
+
+            case 5:
+<span class="pc bpc" id="L108" title="1 of 2 branches missed.">                if (character instanceof FantasticBeing fantasticBeing) {</span>
+<span class="fc" id="L109">                    String fantasticAction = fantasticBeing.beFantastic();</span>
+<span class="fc" id="L110">                    nextState = new NormalState();</span>
+<span class="fc" id="L111">                    currentStates.put(character, nextState);</span>
+<span class="fc" id="L112">                    return fantasticAction + &quot;  &quot; + formatLog(character, nextState);</span>
+                }
+<span class="nc" id="L114">                nextState = new NormalState();</span>
+<span class="nc" id="L115">                currentStates.put(character, nextState);</span>
+<span class="nc" id="L116">                return character.getName() + &quot; émet : &quot; + character.makeSound();</span>
+            case 6:
+<span class="fc" id="L118">                return character.getName() + &quot; ne fait rien ce tour-ci.&quot;;</span>
+
+            default:
+<span class="fc" id="L121">                nextState = new NormalState();</span>
+<span class="fc" id="L122">                currentStates.put(character, nextState);</span>
+<span class="fc" id="L123">                return character.getName() + &quot; émet : &quot; + character.makeSound();</span>
+        }
+
+<span class="fc" id="L126">        currentStates.put(character, nextState);</span>
+<span class="fc" id="L127">        return formatLog(character, nextState);</span>
+
+    }
+
+    private String formatLog(Character character, CharacterState state) {
+<span class="fc" id="L132">        return &quot;état &quot; + character.getName() + &quot; -&gt; &quot; + state.getClass().getSimpleName() + &quot; Son : &quot;</span>
+<span class="fc" id="L133">                + state.getSoundEffect();</span>
+    }
+
+    public CharacterState getCharacterState(Character character) {
+<span class="fc" id="L137">        return getState(character);</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
