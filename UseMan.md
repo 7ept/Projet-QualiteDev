@@ -8,19 +8,19 @@
 
 **Objectif :** Vérifier la propreté des locaux et ses caractéristiques.
 
-![alt text](image.png)
+![alt text](docs/image.png)
 
 >Ensuite saisissez 1 et validez avec Entrée.
 
 >Vous aurez la liste des bâtiments qui s'affiche :
 
-![alt text](image-1.png)
+![alt text](docs/image-1.png)
 
 >Saisissez 5 pour examiner le Confectionery.
 
 Normalement la console affiche toutes les caractéristiques du bâtiment notamment la superficie, la capacité d'accueil, si c'est ouvert, la propreté.
 
-![alt text](image-2.png)
+![alt text](docs/image-2.png)
 
 
 ### Scénario 2 : Maintenance et nettoyage d'un bâtiment dégradé
@@ -29,13 +29,13 @@ Normalement la console affiche toutes les caractéristiques du bâtiment notamme
 
 1. Repérez dans l'affichage du village un bâtiment dont la propreté est 'BAD' et dont le nombre de présents est '0' (un bâtiment occupé ou propre ne peut pas être entretenu).
 
-   ![alt text](image-3.png)
+   ![alt text](docs/image-3.png)
 
 2. Dans le menu du tour, saisissez '2' (*Entretenir un bâtiment*) puis validez :
 
   > Vous aurez donc la liste des bâtiments du village.
 
-   ![alt text](image-4.png)
+   ![alt text](docs/image-4.png)
 
    > Choisissez un bâtiment à entretenir :
 
@@ -43,7 +43,7 @@ Normalement la console affiche toutes les caractéristiques du bâtiment notamme
 
    >Vous aurez 3 résultats différents :
 
-   ![alt text](image-5.png)
+   ![alt text](docs/image-5.png)
 
 > Ici on constate que le bâtiment est GOOD.
 
@@ -59,23 +59,23 @@ Normalement la console affiche toutes les caractéristiques du bâtiment notamme
 
 >Pour cela lançons le jeu :
 
-![](image-6.png)
+![](docs/image-6.png)
 
 >Nous allons donc déplacer un humain dans un lieu où il y a un monstre :
 
-![](image-7.png)
+![](docs/image-7.png)
 
 >On choisit Léo et ensuite vous aurez le choix du lieu auquel vous voulez déplacer votre personnage :
 
-![alt text](image-8.png)
+![alt text](docs/image-8.png)
 
 >Nous choisissons le playground et nous avons un message qui confirme bien le lieu :
 
-![alt text](image-9.png)
+![alt text](docs/image-9.png)
 
 >Ensuite nous allons faire un tour passer car l'action est effectuée au tour suivant donc nous appuyons sur terminer le tour :
 
-![alt text](image-10.png)
+![alt text](docs/image-10.png)
 
 > Ici on voit bien que Léo a été dévoré.
 
@@ -86,8 +86,8 @@ Normalement la console affiche toutes les caractéristiques du bâtiment notamme
 
 Peu importe le tour, si vous avez un ego surdimensionné et que vous n'avez pas envie de perdre votre partie grâce à un certain code, vous pouvez gagner automatiquement la partie. Pour cela entrez ce code ci-dessous :
 
-![alt text](image-11.png)
+![alt text](docs/image-11.png)
 
 >Faites Entrée et GG à vous, voici ce que vous aurez :
 
-![alt text](image-12.png)
+![alt text](docs/image-12.png)
