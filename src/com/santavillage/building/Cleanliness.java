@@ -1,5 +1,10 @@
 package com.santavillage.building;
 
+/**
+ * Niveau de propreté d'un bâtiment.
+ */
 public enum Cleanliness {
-    BAD, FAIR, GOOD
+    BAD/** Mauvais état. */
+    , FAIR/** État moyen. */
+    , GOOD/** Bon état. */
 }
