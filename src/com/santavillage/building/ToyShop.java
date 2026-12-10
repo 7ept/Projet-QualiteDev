@@ -1,7 +1,7 @@
 package com.santavillage.building;
 
 import com.santavillage.character.Character;
-import com.santavillage.character.Humanoid;
+import com.santavillage.character.Entertainer;
 
 public class ToyShop extends Building implements EntertainmentPlace{
 
@@ -16,6 +16,12 @@ public class ToyShop extends Building implements EntertainmentPlace{
 
     @Override
     public void entertain() {
-        System.out.println(getCharacters().size() + " personnages se divertissent.");
+        for(Character character : this.getCharacters()) {
+            if (character instanceof Entertainer) {
+                Entertainer entertainer = (Entertainer) character;
+                String entertainMsg = entertainer.entertain();
+                System.out.println(entertainMsg);
+            }
+        }
     }
 }

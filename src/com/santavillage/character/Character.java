@@ -40,8 +40,8 @@ public abstract class Character {
         return hunger;
     }
 
-    public int setHunger(int new_H){
-        this.hunger = new_H;
+    public int setHunger(int newHunger){
+        this.hunger = newHunger;
         return this.hunger;
     }
 
@@ -49,8 +49,8 @@ public abstract class Character {
         return fatigue;
     }
 
-    public int setFatigue(int new_F){
-        this.fatigue = new_F;
+    public int setFatigue(int newFatigue){
+        this.fatigue = newFatigue;
         return this.fatigue;
     }
 
@@ -72,35 +72,37 @@ public abstract class Character {
     }
     public String makeSound(){
         String str = this.name + " a fait un son !";
-        System.out.println(str);
         return str;
     }
 
     public String move(String buildingName){
         String str = this.name + " se dirige vers " + buildingName;
-        System.out.println(str);
         return str;
     }
 
     public String eat(FoodType food){
-        this.hunger = Math.max(0 , this.hunger - food.getNutritionalValue());
-        String str = this.name + " a mangé " + food + " , maintenant sa faim est à " + this.hunger;
-        System.out.println(str);
+        String str = "";
+        if (this.isSleepy()){
+            str = this.name + " est trop fatigué pour manger !";
+        } else {
+            this.hunger = Math.max(0 , this.hunger - food.getNutritionalValue());
+            str = this.name + " a mangé " + food + " , maintenant sa faim est à " + this.hunger;
+        }
         return str;
+       
     }
 
-    public String goesToRest(boolean Dors){
+    public String goesToRest(boolean isSleeping){
 
-        this.sleepy = Dors;
+        this.sleepy = isSleeping;
         String str;
 
-        if (Dors){
+        if (isSleeping){
             this.fatigue = Math.max(0 , this.fatigue - 20);
             str = this.name + " se repose...Zzz";
         } else {
             str = this.name + " se remet en activité !!";
         }
-        System.out.println(str);
         return str;
     }
 

@@ -2,6 +2,7 @@ package com.santavillage.building;
 
 import com.santavillage.character.Character;
 import com.santavillage.character.PostalElf;
+import com.santavillage.character.Worker;
 
 public class PostOffice extends Building implements WorkPlace {
 
@@ -16,6 +17,12 @@ public class PostOffice extends Building implements WorkPlace {
 
     @Override
     public void work() {
-        System.out.println(getCharacters().size() + " elfes trient le courrier.");
+        for (Character character : this.getCharacters()) {
+            if (character instanceof Worker) {
+                Worker worker = (Worker) character;
+                String workMessage = worker.work();
+                System.out.println(workMessage);
+            }
+        }
     }
 }

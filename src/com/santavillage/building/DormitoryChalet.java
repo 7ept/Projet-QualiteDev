@@ -2,7 +2,6 @@ package com.santavillage.building;
 
 import com.santavillage.character.Character;
 import com.santavillage.character.Gender;
-import com.santavillage.character.Humanoid;
 
 public class DormitoryChalet extends Building implements RestPlace{
 
@@ -25,7 +24,8 @@ public class DormitoryChalet extends Building implements RestPlace{
     @Override
     public void rest() {
         for (Character character : getCharacters()) {
-            character.goesToRest(true);
+            String restMsg = character.goesToRest(true);
+            System.out.println(restMsg);
         }
     }
 }

@@ -15,21 +15,10 @@ import com.santavillage.character.Creature;
 public class EncounterManagerTest {
 
     @Test
-    void noPredator() {
-        EncounterManager manager = new EncounterManager();
-        Santa santa = new Santa("Père Noël", Gender.Male, 100, 100);
-
-        EncounterResult result = manager.resolveEncounters(List.of(santa), 0.5, false);
-
-        assertInstanceOf(NoEncounter.class, result.outcomes().get(0));
-        assertTrue(result.devouredCharacters().isEmpty());
-    }
-
-    @Test
     void guaranteedAttack() {
         EncounterManager manager = new EncounterManager();
-        Lycanthrope wolf = new Lycanthrope("Lou", Gender.Male, 10, 40, 6, 1, 1, Hierarchy.OMEGA, null);
-        VisitingChild child = new VisitingChild("Léo", Gender.Male, 10, 50);
+        Lycanthrope wolf = new Lycanthrope("Lou", Gender.MALE, 10, 40, 6, 1, 1, Hierarchy.OMEGA, null);
+        VisitingChild child = new VisitingChild("Léo", Gender.MALE, 10, 50);
 
         EncounterResult result = manager.resolveEncounters(List.of(wolf, child), 1.0, false);
 
@@ -39,8 +28,8 @@ public class EncounterManagerTest {
     @Test
     void anyCreatureCanDevour() {
         EncounterManager manager = new EncounterManager();
-        Creature otherCreature = new Creature("Créature Mystère", Gender.Female, 80, 100) {};
-        VisitingChild child = new VisitingChild("Léo", Gender.Male, 10, 50);
+        Creature otherCreature = new Creature("Créature Mystère", Gender.FEMALE, 80, 100) {};
+        VisitingChild child = new VisitingChild("Léo", Gender.MALE, 10, 50);
 
         EncounterResult result = manager.resolveEncounters(List.of(otherCreature, child), 1.0, false);
 

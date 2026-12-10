@@ -1,6 +1,7 @@
 package com.santavillage.building;
 
 import com.santavillage.character.Character;
+import com.santavillage.character.FantasticBeing;
 
 public class MagicSchool extends Building implements EntertainmentPlace{
 
@@ -16,6 +17,12 @@ public class MagicSchool extends Building implements EntertainmentPlace{
 
     @Override
     public void entertain() {
-        System.out.println(getCharacters().size() +" élèves qui apprennent à se comporter en créatures fantastiques.");
+        for(Character character : this.getCharacters()) {
+            if (character instanceof FantasticBeing) {
+                FantasticBeing fantasticBeing = (FantasticBeing) character;
+                String fantasticmsg = fantasticBeing.beFantastic();
+                System.out.println(fantasticmsg);
+            }
+        }
     }
 }

@@ -44,9 +44,9 @@ public class Pack {
     public void createAlphaCouple() {
         for (Lycanthrope l : members) {
             if (l.getAgeCat() == AgeCategory.ADULT) {
-                if (l.getGender() == Gender.Male && (alphaMale == null || l.getStrength() > alphaMale.getStrength())) {
+                if (l.getGender() == Gender.MALE && (alphaMale == null || l.getStrength() > alphaMale.getStrength())) {
                     alphaMale = l;
-                } else if (l.getGender() == Gender.Female && (alphaFemale == null || l.getStrength() > alphaFemale.getStrength())) {
+                } else if (l.getGender() == Gender.FEMALE && (alphaFemale == null || l.getStrength() > alphaFemale.getStrength())) {
                     alphaFemale = l;
                 }
             }
@@ -72,7 +72,7 @@ public class Pack {
 
         alphaFemale = null;
         for (Lycanthrope l : members) {
-            if (l.getGender() == Gender.Female && l.getAgeCat() == AgeCategory.ADULT) {
+            if (l.getGender() == Gender.FEMALE && l.getAgeCat() == AgeCategory.ADULT) {
                 if (alphaFemale == null || l.getLevel() > alphaFemale.getLevel()) {
                     alphaFemale = l;
                 }
