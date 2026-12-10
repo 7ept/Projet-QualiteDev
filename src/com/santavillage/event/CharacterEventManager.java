@@ -61,7 +61,7 @@ public class CharacterEventManager extends AbstractEventManager<Character, Chara
                 character.setFatigue(prankFatigue);
                 character.updateMagicBar(-PRANK_MAGIC_LOSS);
                 if (character instanceof PostalElf) {
-                    nextState = new PranksterState();    
+                    nextState = new PranksterState("fatigué");    
                 }
                 else
                 {
@@ -74,7 +74,7 @@ public class CharacterEventManager extends AbstractEventManager<Character, Chara
                         character.updateMagicBar(-10);
                         if (character instanceof PostalElf) 
                         {
-                            nextState = new PranksterState();    
+                            nextState = new PranksterState(" fait grève ");    
                         }
                         else
                         {
