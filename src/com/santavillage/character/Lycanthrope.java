@@ -1,6 +1,6 @@
 package com.santavillage.character;
 import java.util.Random;
-import com.santavillage.building.*;
+
 
 public class Lycanthrope extends Creature implements FantasticBeing{
 
