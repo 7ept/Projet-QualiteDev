@@ -91,7 +91,7 @@ public class LycanthropeTest {
 
         assertTrue(lyc.show().contains("Caractéristiques de lycanroque"));
         Howl howl = lyc.scream(Howls.APPARTENANCE);
-        assertSame(lyc, howl.getCeluiQuiCrie());
+        assertSame(lyc, howl.getHowlingOne());
         assertEquals(Howls.APPARTENANCE, howl.getHowl());
         assertTrue(howl.show().contains("Sa meute : Solitaire"));
     }
