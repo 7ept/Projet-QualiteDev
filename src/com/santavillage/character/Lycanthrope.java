@@ -1,6 +1,7 @@
 package com.santavillage.character;
 import java.util.Random;
 import com.santavillage.batiment.*;
+
 public class Lycanthrope extends Creature implements FantasticBeing{
 
     private Pack pack;
@@ -13,9 +14,10 @@ public class Lycanthrope extends Creature implements FantasticBeing{
     private boolean isTransformed = false;
     private boolean lostAlphaChallenge;
     
-    public Lycanthrope(String name , Gender gender , int age , int magicBar , int strength , int domFactor , int impetuosity , Hierarchy dominationRank) {
+    public Lycanthrope(String name , Gender gender , int age , int magicBar , int strength , int domFactor , int impetuosity , Hierarchy dominationRank, Pack pack) {
         super(name , gender , age , magicBar);
         this.strength = strength;
+        this.pack = pack;
         this.dominationFactor = domFactor;
         this.impetuosity = impetuosity;
         this.dominationRank = dominationRank;
