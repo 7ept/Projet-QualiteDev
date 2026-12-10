@@ -16,8 +16,8 @@ public class Simulation {
     private final static double BUILDING_EVENT_ODD = 0.15;
     private final static double RESERVE_EVENT_ODD = 0.1; 
     private final static double ENCOUNTER_EVENT_ODD = 1; // à changer pour le gameplay réel (pareil pour les autres odds)
-    private final static int WIN_THRESHOLD = 800;
-    private final static int LOSE_THRESHOLD = 200;
+    private final static int WIN_THRESHOLD = 600;
+    private final static int LOSE_THRESHOLD = 300;
 
     private final SantaClausVillage village;
     private final int actionsPerRound;
@@ -50,6 +50,10 @@ public class Simulation {
             this.remainingActions = actionsPerRound;
             System.out.println("\n ==== Tour" + this.currentRound + " ====");
             runAutomaticEvent();
+            checkGameOverConditions();
+            if (gameOver) {
+                break;
+            }
             
             this.village.showPopulationInAllBuildings();
             this.village.showPresentVillagePopulation();
@@ -210,10 +214,10 @@ public class Simulation {
         int totalMagic = village.getTotalMagic();
         if (totalMagic > WIN_THRESHOLD) {
             this.gameOver = true;
-            System.out.println("Le pere noel lance sa tournée hohohoooooooooooooooooooooooooo");
+            System.out.println("La magie a atteint " + WIN_THRESHOLD + " ! Le pere noel lance sa tournée hohohoooooooooooooooooooooooooo");
         } else if (totalMagic < LOSE_THRESHOLD) {
             this.gameOver = true;
-            System.out.println("Le pere noel ne veut plus jamais vous revoir (noel est annulé à cause de vous)");
+            System.out.println("La magie a atteint " + LOSE_THRESHOLD + " ! Le pere noel ne veut plus jamais vous revoir (noel est annulé à cause de vous)");
         }
     }
 }
