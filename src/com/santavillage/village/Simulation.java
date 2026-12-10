@@ -1,7 +1,6 @@
 package com.santavillage.village;
 import com.santavillage.building.*;
 import java.util.Scanner;
-import com.santavillage.character.*;
 
 import java.util.ArrayList;
 import java.util.List;
