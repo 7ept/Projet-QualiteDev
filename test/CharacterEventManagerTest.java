@@ -22,7 +22,7 @@ public class CharacterEventManagerTest
         @BeforeEach
         void setUp() 
         {
-        goblin = new Goblin("Gringotts", Gender.Male, 120, 50);
+        goblin = new Goblin("Gringotts", Gender.MALE, 120, 50);
         manager = new CharacterEventManager(new Random(42));
         }
 

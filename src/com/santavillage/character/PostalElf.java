@@ -1,6 +1,6 @@
 package com.santavillage.character;
 
-public class PostalElf extends Creature implements Worker {
+public class PostalElf extends Humanoid implements Worker {
 
     public PostalElf(String name , Gender gender , int age , int magicBar){
         super(name , gender , age , magicBar);
@@ -12,7 +12,6 @@ public class PostalElf extends Creature implements Worker {
         this.hunger = Math.min(100, this.hunger + 5);
         this.fatigue = Math.min(100, this.fatigue + 3);
         String str = this.name + " livre le courrier !";
-        System.out.println(str);
         return str;
     }
 }
