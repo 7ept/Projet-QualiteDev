@@ -4,14 +4,15 @@ package com.santavillage.character;
  * Types de hurlements possibles pour un lycanthrope.
  */
 public enum Howls {
+       /** Hurlement d'appartenance à une meute. */
     PACK_BELONGING("Appartenance à une meute"),
-    /** Hurlement d'appartenance à une meute. */
-    DOMINATION("Domination"),
     /** Hurlement de domination. */
-    SUBMISSION("Soumission"),
+    DOMINATION("Domination"),
     /** Hurlement de soumission. */
-    AGGRESSIVENESS("Agressivité");
+    SUBMISSION("Soumission"),
     /** Hurlement d'agressivité. */
+    AGGRESSIVENESS("Agressivité");
+    
 
     public final String precision;
 
