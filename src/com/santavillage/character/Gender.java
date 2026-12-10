@@ -1,5 +1,10 @@
 package com.santavillage.character;
-
+/**
+ * Genre d'un personnage.
+ */
 public enum Gender {
-    MALE , FEMALE
+    /** Masculin. */
+    MALE ,
+    /** Féminin. */
+     FEMALE
 }

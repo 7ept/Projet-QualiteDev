@@ -11,6 +11,10 @@ import com.santavillage.event.ReserveEventManager;
 import com.santavillage.event.encounter.EncounterManager;
 import com.santavillage.event.encounter.EncounterResult;
 
+/**
+ * Pilote le déroulement interactif de la simulation du village du Père Noël,
+ * incluant les tours automatiques, les décisions du joueur et les conditions de fin de partie.
+ */
 public class Simulation {
     private final static double CHARACTER_EVENT_ODD = 0.3;
     private final static double BUILDING_EVENT_ODD = 0.15;
@@ -29,7 +33,12 @@ public class Simulation {
     private int remainingActions;
     private boolean gameOver;
 
-
+    /**
+     * Crée une simulation associée à un village et à un nombre d'actions par tour.
+     *
+     * @param village village du Père Noël simulé
+     * @param actionsPerRound nombre d'actions disponibles pour le joueur à chaque tour
+     */
      public Simulation(SantaClausVillage village, int actionsPerRound) {
         this.village = village;
         this.actionsPerRound = actionsPerRound;
@@ -41,7 +50,9 @@ public class Simulation {
         this.remainingActions = actionsPerRound;
         this.gameOver = false;
     }
-
+    /**
+     * Démarre la boucle principale de simulation jusqu'à ce que la partie soit terminée.
+     */
     public void startSimulation() {
         Scanner scanner = new Scanner(System.in);
         
@@ -62,13 +73,20 @@ public class Simulation {
         scanner.close();
         System.out.println("Fin de la simulation au tour " + this.currentRound + ". Merci d'avoir joué !");
     }
-
+    /**
+     * Affiche chaque ligne de journal produite par un gestionnaire d'événements.
+     *
+     * @param logs liste de messages d'événements à afficher
+     */
     private void eventLogs(List<String> logs) {
         for (String log : logs) {
             System.out.println(log);
         }
     }
-
+    /**
+     * Exécute les événements automatiques du tour : activités des bâtiments, événements aléatoires,
+     * rencontres entre personnages et réapprovisionnement des réserves.
+     */
     private void runAutomaticEvent() {
         System.out.println("\nÉvénements du tour " + this.currentRound + " :");
 
@@ -99,7 +117,9 @@ public class Simulation {
         eventLogs(buildingLogs);
         eventLogs(reserveLogs);
     }
-
+    /**
+     * Déclenche les comportements périodiques des bâtiments selon leurs interfaces de fonction.
+     */
     private void runBuildingActivities(){
         for (Building building : village.getCurrentBuildings()) {
             if (building instanceof WorkPlace) {
@@ -113,7 +133,11 @@ public class Simulation {
             }
         }
     }
-
+    /**
+     * Gère le tour interactif du joueur en console (examen, entretien, déplacement ou fin de tour).
+     *
+     * @param scanner lecteur d'entrée standard utilisé pour saisir les choix du joueur
+     */
     private void runPlayerTurn(Scanner scanner) {
         while(this.remainingActions > 0 && !gameOver) {
             System.out.println("\n === Tour Père Noël (" + this.remainingActions + " actions restantes)" + " Nombre de round : " + this.currentRound + " ===");
@@ -205,7 +229,9 @@ public class Simulation {
             }
         }
     }
-
+    /**
+     * Vérifie si la magie totale du village dépasse le seuil de victoire ou passe sous le seuil de défaite.
+     */
     private void checkGameOverConditions() {
         int totalMagic = village.getTotalMagic();
         if (totalMagic > WIN_THRESHOLD) {

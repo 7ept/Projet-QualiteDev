@@ -16,24 +16,44 @@ import com.santavillage.event.state.MeltingState;
 import com.santavillage.event.state.NormalState;
 import com.santavillage.event.state.PranksterState;
 
+/**
+ * Gestionnaire d'événements aléatoires et d'états appliqué aux personnages ({@link Character}),
+ * déclenchant des variations de faim, de fatigue, de magie et d'actions selon leur type ou rôle.
+ */
 public class CharacterEventManager extends AbstractEventManager<Character, CharacterState> {
     private static final int FATIGUE_WORK_REFUSAL_THRESHOLD = 75;
     private static final int PRANK_MAGIC_LOSS = 20;
     private static final int PRANK_FATIGUE_PENALTY = 15;
-
+    /**
+     * Crée un gestionnaire d'événements pour personnages avec une instance {@link Random} par défaut.
+     */
     public CharacterEventManager() {
         super();
     }
-
+    /**
+     * Crée un gestionnaire d'événements pour personnages avec un générateur aléatoire fourni.
+     *
+     * @param random générateur aléatoire non nul
+     */
     public CharacterEventManager(Random random) {
         super(random);
     }
-
+    /**
+     * Retourne l'état par défaut attribué à un personnage sans état enregistré.
+     *
+     * @return une nouvelle instance de {@link NormalState}
+     */
     @Override
     protected CharacterState getDefaultState() {
         return new NormalState();
     }
-
+    /**
+     * Applique un événement aléatoire sur le personnage, met à jour ses jauges et son {@link CharacterState},
+     * puis retourne le message de journalisation correspondant.
+     *
+     * @param character personnage soumis à l'événement
+     * @return chaîne décrivant l'action, le nouvel état et l'effet sonore associé
+     */
     @Override
     protected String applyRandomEffect(Character character) {
       
@@ -127,12 +147,23 @@ public class CharacterEventManager extends AbstractEventManager<Character, Chara
         return formatLog(character, nextState);
 
     }
-
+    /**
+     * Formate une ligne de journal indiquant le nom du personnage, son état et son effet sonore.
+     *
+     * @param character personnage concerné
+     * @param state état courant du personnage
+     * @return message de journal formaté
+     */
     private String formatLog(Character character, CharacterState state) {
         return "état " + character.getName() + " -> " + state.getClass().getSimpleName() + " Son : "
                 + state.getSoundEffect();
     }
-
+    /**
+     * Retourne l'état courant enregistré pour le personnage, ou l'état par défaut.
+     *
+     * @param character personnage concerné
+     * @return état courant du personnage
+     */
     public CharacterState getCharacterState(Character character) {
         return getState(character);
     }

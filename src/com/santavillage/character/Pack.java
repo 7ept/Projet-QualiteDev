@@ -3,6 +3,9 @@ package com.santavillage.character;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Meute de lycanthropes gérant ses membres, sa hiérarchie et le couple alpha.
+ */
 public class Pack {
 
 
@@ -11,6 +14,12 @@ public class Pack {
     private Lycanthrope alphaMale;
     private Lycanthrope alphaFemale;
 
+    /**
+     * Crée une meute, rattache les membres initiaux et désigne le couple alpha.
+     *
+     * @param name nom de la meute
+     * @param members liste initiale de lycanthropes
+     */
     public Pack(String name, List<Lycanthrope> members) {
         this.name = name;
         this.members = new ArrayList<>(members);
@@ -19,7 +28,11 @@ public class Pack {
         }
         createAlphaCouple();
     }
-
+    /**
+     * Ajoute un membre à la meute avec le rang {@link Hierarchy#OMEGA}.
+     *
+     * @param l lycanthrope à ajouter
+     */
     public void addMember(Lycanthrope l) {
         if (!this.members.contains(l)) {
             this.members.add(l);
@@ -27,20 +40,28 @@ public class Pack {
             l.setDomRank(Hierarchy.OMEGA);
         }
     }
-
+    /**
+     * Retire un membre de la meute et réinitialise son rattachement.
+     *
+     * @param l lycanthrope à retirer
+     */
     public void removeMember(Lycanthrope l) {
         if (this.members.remove(l)) {
             l.setPack(null);
             l.setDomRank(null);
         }
     }
-
+    /**
+     * Fait pousser un hurlement d'appartenance à tous les membres de la meute.
+     */
     public void packScream() {
         for (Lycanthrope l : members) {
             l.scream(Howls.PACK_BELONGING);
         }
     }
-
+    /**
+     * Sélectionne le mâle et la femelle alpha adultes selon la force et met à jour leur rang.
+     */
     public void createAlphaCouple() {
         for (Lycanthrope l : members) {
             if (l.getAgeCat() == AgeCategory.ADULT) {
@@ -58,7 +79,11 @@ public class Pack {
             alphaFemale.setDomRank(Hierarchy.ALPHA);
         }
     }
-
+    /**
+     * Installe un nouveau mâle alpha, rétrograde l'ancien couple et met à jour la femelle alpha.
+     *
+     * @param winner lycanthrope victorieux devenant alpha
+     */
     public void changeAlphaMale(Lycanthrope winner) {
         Hierarchy oldRank = winner.getDomRank();
         if (alphaMale != null) {
@@ -82,15 +107,29 @@ public class Pack {
             alphaFemale.setDomRank(Hierarchy.ALPHA);
         }
     }
-
+    /**
+     * @return le nom de la meute
+     */
     public String getName() { return name; }
 
+    /**
+     * @return le mâle alpha actuel
+     */
     public Lycanthrope getAlphaMale() { return alphaMale; }
 
+    /**
+     * @return la femelle alpha actuelle
+     */
     public Lycanthrope getAlphaFemale() { return alphaFemale; }
 
+    /**
+     * @return la liste des membres de la meute
+     */
     public List<Lycanthrope> getMembers() { return members; }
 
+    /**
+     * Affiche les informations de chaque membre, l'effectif et le couple alpha.
+     */
     public void showPackInfo() {
         for (Lycanthrope l : members) {
             l.show();
