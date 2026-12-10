@@ -9,6 +9,7 @@ import com.santavillage.character.FantasticBeing;
 import com.santavillage.character.Worker;
 import com.santavillage.event.state.ExhaustedState;
 import com.santavillage.character.LivingSnowman;
+import com.santavillage.character.MiscievousGoblin;
 import com.santavillage.character.Character;
 import com.santavillage.event.state.HungryState;
 import com.santavillage.event.state.MeltingState;
