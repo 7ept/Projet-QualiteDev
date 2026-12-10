@@ -1,4 +1,4 @@
-package com.santavillage.batiment;
+package com.santavillage.building;
 
 import com.santavillage.character.Character;
 import com.santavillage.food.FoodType;

@@ -1,6 +1,6 @@
 package test;
 import com.santavillage.event.ReserveEventManager;
-import com.santavillage.batiment.Storehouse;
+import com.santavillage.building.Storehouse;
 import com.santavillage.food.FoodType;
 import org.junit.jupiter.api.Test;
 

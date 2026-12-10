@@ -1,7 +1,7 @@
 package com.santavillage.event;
 
-import com.santavillage.batiment.Building;
-import com.santavillage.batiment.Cleanliness;
+import com.santavillage.building.Building;
+import com.santavillage.building.Cleanliness;
 import java.util.Random;
 
 public class BuildingEventManager extends AbstractEventManager<Building, Cleanliness> {

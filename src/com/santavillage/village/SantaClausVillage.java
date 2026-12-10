@@ -2,10 +2,10 @@ package com.santavillage.village;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.santavillage.batiment.Building;
-import com.santavillage.batiment.PostOffice;
-import com.santavillage.batiment.ToyShop;
-import com.santavillage.batiment.Workshop;
+import com.santavillage.building.Building;
+import com.santavillage.building.PostOffice;
+import com.santavillage.building.ToyShop;
+import com.santavillage.building.Workshop;
 import com.santavillage.character.*;
 
 
