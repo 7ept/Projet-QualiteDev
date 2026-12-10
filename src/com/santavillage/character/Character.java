@@ -3,6 +3,9 @@ package com.santavillage.character;
 import com.santavillage.food.FoodType;
 import java.util.Objects;
 
+/**
+ * Classe abstraite représentant un personnage du village.
+ */
 public abstract class Character {
     protected final String name;
     protected final Gender gender; 
@@ -12,6 +15,14 @@ public abstract class Character {
     protected boolean sleepy;
     protected int magicBar;
 
+    /**
+     * Crée un personnage avec ses valeurs de base.
+     *
+     * @param name nom du personnage
+     * @param gender genre du personnage
+     * @param age âge initial (minimum 0)
+     * @param magicBar niveau initial de magie
+     */
     protected Character(String name , Gender gender , int age , int magicBar){
 
         this.name = Objects.requireNonNull(name, "Le nom ne doit pas être vide (-_-)");
@@ -23,58 +34,95 @@ public abstract class Character {
         this.magicBar = magicBar;
 
     }
-
+    /**
+     * @return le nom du personnage
+     */
     public String getName(){
         return name;
     }
-
+    /**
+     * @return le genre du personnage
+     */
     public Gender getGender(){
         return gender;
     }
-
+    /**
+     * @return l'âge du personnage
+     */
     public int getAge(){
         return age;
     }
-
+    /**
+     * @return le niveau de faim
+     */
     public int getHunger(){
         return hunger;
     }
-
+    /**
+     * Met à jour le niveau de faim.
+     *
+     * @param newHunger nouvelle valeur de faim
+     * @return la nouvelle faim
+     */
     public int setHunger(int newHunger){
         this.hunger = newHunger;
         return this.hunger;
     }
-
+    /**
+     * @return le niveau de fatigue
+     */
     public int getFatigue(){
         return fatigue;
     }
-
+    /**
+     * Met à jour le niveau de fatigue.
+     *
+     * @param newFatigue nouvelle valeur de fatigue
+     * @return la nouvelle fatigue
+     */
     public int setFatigue(int newFatigue){
         this.fatigue = newFatigue;
         return this.fatigue;
     }
-
+    /**
+     * @return true si le personnage est endormi
+     */
     public boolean isSleepy(){
         return sleepy;
     }
-
+    /**
+     * @return le niveau de magie
+     */
     public int getMagicBar(){
         return magicBar;
     }
 
-
+    /**
+     * @return true si c'est un humanoïde
+     */
     public boolean isHumanoid(){
         return false;
     }
-
+    /**
+     * @return true si c'est une créature
+     */
     public boolean isCreature(){
         return false;
     }
+    /**
+     * @return message indiquant que le personnage fait un son
+     */
     public String makeSound(){
         String str = this.name + " a fait un son !";
         return str;
     }
 
+    /**
+     * Déplace le personnage vers un bâtiment.
+     *
+     * @param buildingName nom du bâtiment
+     * @return message de déplacement
+     */
     public String move(String buildingName){
         String str = this.name + " se dirige vers " + buildingName;
         return str;
