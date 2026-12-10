@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"com.santavillage.building"},{"l":"com.santavillage.character"},{"l":"com.santavillage.event"},{"l":"com.santavillage.event.encounter"},{"l":"com.santavillage.event.state"},{"l":"com.santavillage.food"},{"l":"com.santavillage.village"}];updateSearchResults();
