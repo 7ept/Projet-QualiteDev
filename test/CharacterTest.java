@@ -26,7 +26,7 @@ public class CharacterTest {
 
     @Test
     public void testGetAge() {
-        Lycanthrope lyc = new Lycanthrope("Lycanroque" , Gender.Male , 19 , 100);
+        Lycanthrope lyc = new Lycanthrope("Lycanroque" , Gender.Male , 19 , 100,20,1,2 , Hierarchy.OMEGA, null);
 
         assertEquals(19, lyc.getAge());
     }
@@ -127,7 +127,7 @@ public class CharacterTest {
 
         Goblin gob = new Goblin("Gob", Gender.Male, 30, 60);
         LivingSnowman snowman = new LivingSnowman("Snowy", Gender.Male, 5, 50);
-        Lycanthrope lyc = new Lycanthrope("Lycan", Gender.Male, 28, 70);
+        Lycanthrope lyc = new Lycanthrope("Lycan", Gender.Male, 28, 70 , 10 , 12, 1 , Hierarchy.CHI, null);
         NorthernSpirit spirit = new NorthernSpirit("Spirit", Gender.Female, 150, 90);
 
         assertInstanceOf(Humanoid.class, santa);
@@ -138,6 +138,28 @@ public class CharacterTest {
         assertInstanceOf(Creature.class, snowman);
         assertInstanceOf(Creature.class, lyc);
         assertInstanceOf(Creature.class, spirit);
+    }
+
+    @Test
+    public void testIsHumanoid() {
+        Santa santa = new Santa("Santa", Gender.Male, 200, 100);
+        VisitingChild child = new VisitingChild("Glora", Gender.Female, 10, 50);
+        Goblin goblin = new Goblin("Gob", Gender.Male, 30, 60);
+
+        assertTrue(santa.isHumanoid());
+        assertTrue(child.isHumanoid());
+        assertFalse(goblin.isHumanoid());
+    }
+
+    @Test
+    public void testIsCreature() {
+        Goblin goblin = new Goblin("Gob", Gender.Male, 30, 60);
+        LivingSnowman snowman = new LivingSnowman("Snowy", Gender.Male, 5, 50);
+        Santa santa = new Santa("Santa", Gender.Male, 200, 100);
+
+        assertTrue(goblin.isCreature());
+        assertTrue(snowman.isCreature());
+        assertFalse(santa.isCreature());
     }
 
     @Test
