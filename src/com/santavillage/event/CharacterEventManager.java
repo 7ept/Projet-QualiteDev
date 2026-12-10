@@ -9,6 +9,7 @@ import com.santavillage.character.FantasticBeing;
 import com.santavillage.character.Worker;
 import com.santavillage.event.state.ExhaustedState;
 import com.santavillage.character.LivingSnowman;
+import com.santavillage.character.PostalElf;
 import com.santavillage.character.Character;
 import com.santavillage.event.state.HungryState;
 import com.santavillage.event.state.MeltingState;
@@ -59,16 +60,29 @@ public class CharacterEventManager extends AbstractEventManager<Character, Chara
                 int prankFatigue = Math.min(100, character.getFatigue() + PRANK_FATIGUE_PENALTY);
                 character.setFatigue(prankFatigue);
                 character.updateMagicBar(-PRANK_MAGIC_LOSS);
-                nextState = new PranksterState();
+                if (character instanceof PostalElf) {
+                    nextState = new PranksterState();    
+                }
+                else
+                {
+                    nextState = new  NormalState();
+                }
                 break;
             case 3:
                 if (character instanceof Worker worker) {
                     if (character.getFatigue() >= FATIGUE_WORK_REFUSAL_THRESHOLD) {
                         character.updateMagicBar(-10);
-                        nextState = new PranksterState();
+                        if (character instanceof PostalElf) 
+                        {
+                            nextState = new PranksterState();    
+                        }
+                        else
+                        {
+                            nextState = new  ExhaustedState(character.getFatigue());
+                        }
                         currentStates.put(character, nextState);
                         return character.getName() + " est trop fatigué et fait grève ! | "
-                                + formatLog(character, nextState);
+                        + formatLog(character, nextState);
                     }
                     String workAction = worker.work();
                     nextState = new ExhaustedState(character.getFatigue());
