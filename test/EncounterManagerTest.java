@@ -28,8 +28,8 @@ public class EncounterManagerTest {
     @Test
     void guaranteedAttack() {
         EncounterManager manager = new EncounterManager();
-        Lycanthrope loup = new Lycanthrope("Lou", Gender.Male, 10, 40, 6, 1, 1, Hierarchy.OMEGA, null);
-        VisitingChild enfant = new VisitingChild("Léo", Gender.Male, 10, 50);
+        Lycanthrope wolf = new Lycanthrope("Lou", Gender.Male, 10, 40, 6, 1, 1, Hierarchy.OMEGA, null);
+        VisitingChild child = new VisitingChild("Léo", Gender.Male, 10, 50);
 
         EncounterResult result = manager.resolveEncounters(List.of(wolf, child), 1.0, false);
 
