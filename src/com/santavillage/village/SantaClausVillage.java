@@ -3,7 +3,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.santavillage.batiment.Building;
-import com.santavillage.character.Santa;
+import com.santavillage.character.*;
+
 
 public class SantaClausVillage {
 
@@ -74,4 +75,14 @@ public class SantaClausVillage {
             this.currentBuildings.get(i).display();
         }
     }
+
+    public static void main(String[] args) {
+        Santa santa = new Santa("Père Noël", Gender.Male, 1000, 100);
+        SantaClausVillage village = new SantaClausVillage(santa, 1000.0, 100);
+
+
+        Simulation simulation = new Simulation(village, 3, 1);
+        simulation.startSimulation();
+
+     }
 }
