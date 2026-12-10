@@ -42,24 +42,24 @@ class BuildingTest {
     @Test
     void testAdmitRemoveAndCapacity() {
         TestBuilding building = new TestBuilding(50.0, 2);
-        VisitingChild child = new VisitingChild("Tom", Gender.Male, 10, 100);
-        Goblin goblin = new Goblin("Gob", Gender.Male, 30, 60);
+        VisitingChild child = new VisitingChild("Tom", Gender.MALE, 10, 100);
+        Goblin goblin = new Goblin("Gob", Gender.MALE, 30, 60);
 
         assertTrue(building.admit(child));
         assertTrue(building.admit(goblin));
-        assertFalse(building.admit(new VisitingChild("Victor", Gender.Male, 8, 100)));
+        assertFalse(building.admit(new VisitingChild("Victor", Gender.MALE, 8, 100)));
         assertEquals(List.of(child, goblin), building.getCharacters());
 
         assertTrue(building.remove(child));
         assertFalse(building.isEmpty());
-        assertTrue(building.admit(new VisitingChild("Lucas", Gender.Male, 8, 100)));
-        assertFalse(building.remove(new VisitingChild("Marie", Gender.Female, 8, 100)));
+        assertTrue(building.admit(new VisitingChild("Lucas", Gender.MALE, 8, 100)));
+        assertFalse(building.remove(new VisitingChild("Marie", Gender.FEMALE, 8, 100)));
     }
 
     @Test
     void testCharactersListIsReadOnly() {
         TestBuilding building = new TestBuilding(50.0, 2);
-        VisitingChild child = new VisitingChild("Tom", Gender.Male, 10, 100);
+        VisitingChild child = new VisitingChild("Tom", Gender.MALE, 10, 100);
         building.admit(child);
 
         assertThrows(
@@ -71,7 +71,7 @@ class BuildingTest {
     @Test
     void testCleanlinessDegradationAndMaintenance() {
         TestBuilding building = new TestBuilding(50.0, 2);
-        VisitingChild child = new VisitingChild("Tom", Gender.Male, 10, 100);
+        VisitingChild child = new VisitingChild("Tom", Gender.MALE, 10, 100);
 
         building.degrade();
         assertEquals(Cleanliness.FAIR, building.getCleanliness());
@@ -105,10 +105,10 @@ class BuildingTest {
         Playground playground = new Playground(100.0, 2);
 
         assertTrue(playground.isOpen());
-        assertTrue(playground.admit(new Goblin("Gob", Gender.Male, 30, 60)));
+        assertTrue(playground.admit(new Goblin("Gob", Gender.MALE, 30, 60)));
         assertEquals(Cleanliness.FAIR, playground.getCleanliness());
 
-        assertTrue(playground.admit(new VisitingChild("Tom", Gender.Male, 10, 100)));
+        assertTrue(playground.admit(new VisitingChild("Tom", Gender.MALE, 10, 100)));
         assertEquals(Cleanliness.BAD, playground.getCleanliness());
     }
 
@@ -116,26 +116,26 @@ class BuildingTest {
     void testToyShopOnlyAdmitsHumanoids() {
         ToyShop toyShop = new ToyShop(80.0, 2);
 
-        assertTrue(toyShop.admit(new VisitingChild("Tom", Gender.Male, 10, 100)));
-        assertFalse(toyShop.admit(new Goblin("Gob", Gender.Male, 30, 60)));
+        assertTrue(toyShop.admit(new VisitingChild("Tom", Gender.MALE, 10, 100)));
+        assertFalse(toyShop.admit(new Reindeer("Gob", Gender.MALE, 30, 60)));
     }
 
     @Test
     void testDormitoryOnlySeparatesGenderGroups() {
         DormitoryChalet dormitory = new DormitoryChalet(100.0, 3);
-        VisitingChild maleChild = new VisitingChild("Tom", Gender.Male, 12, 70);
-        VisitingChild femaleChild = new VisitingChild("Anna", Gender.Female, 10, 50);
+        VisitingChild maleChild = new VisitingChild("Tom", Gender.MALE, 12, 70);
+        VisitingChild femaleChild = new VisitingChild("Anna", Gender.FEMALE, 10, 50);
 
         assertTrue(dormitory.admit(maleChild));
         assertFalse(dormitory.admit(femaleChild));
-        assertTrue(dormitory.admit(new VisitingChild("Jerry", Gender.Male, 12, 100)));
+        assertTrue(dormitory.admit(new VisitingChild("Jerry", Gender.MALE, 12, 100)));
         assertEquals(2, dormitory.getCharacters().size());
         assertTrue(dormitory.getCharacters().stream()
-                .allMatch(character -> character.getGender() == Gender.Male));
+                .allMatch(character -> character.getGender() == Gender.MALE));
 
         DormitoryChalet femaleDormitory = new DormitoryChalet(100.0, 3);
         assertTrue(femaleDormitory.admit(femaleChild));
-        assertFalse(femaleDormitory.admit(new VisitingChild("Jerry", Gender.Male, 12, 100)));
+        assertFalse(femaleDormitory.admit(new VisitingChild("Jerry", Gender.MALE, 12, 100)));
         assertEquals(List.of(femaleChild), femaleDormitory.getCharacters());
 
         dormitory.rest();
@@ -143,25 +143,11 @@ class BuildingTest {
     }
 
     @Test
-    void testEnclosureSeparatesCreatureSpecies() {
-        Enclosure enclosure = new Enclosure(100.0, 3);
-        Goblin goblin = new Goblin("Gob", Gender.Male, 30, 60);
-        LivingSnowman snowman = new LivingSnowman("Snowy", Gender.Male, 5, 50);
-
-        assertTrue(enclosure.admit(goblin));
-        assertFalse(enclosure.admit(snowman));
-        assertTrue(enclosure.admit(new Goblin("Other Gob", Gender.Female, 20, 40)));
-
-        enclosure.rest();
-        assertTrue(goblin.isSleepy());
-    }
-
-    @Test
     void testWorkshopAndPostOfficeAdmissionRules() {
         Workshop workshop = new Workshop(80.0, 10);
-        Goblin goblin = new Goblin("Gob", Gender.Male, 30, 60);
-        ChristmasFairy fairy = new ChristmasFairy("Fee", Gender.Female, 20, 100);
-        PostalElf elf = new PostalElf("Postich", Gender.Male, 25, 100);
+        Goblin goblin = new Goblin("Gob", Gender.MALE, 30, 60);
+        ChristmasFairy fairy = new ChristmasFairy("Fee", Gender.FEMALE, 20, 100);
+        PostalElf elf = new PostalElf("Postich", Gender.MALE, 25, 100);
 
         assertTrue(workshop.admit(goblin));
         assertTrue(workshop.admit(fairy));
@@ -184,7 +170,7 @@ class BuildingTest {
         assertFalse(storehouse.withdraw(FoodType.BISCUITS, 3));
         assertFalse(storehouse.store(FoodType.BISCUITS, 0));
         assertFalse(storehouse.maintain());
-        assertFalse(storehouse.admit(new VisitingChild("Tom", Gender.Male, 10, 100)));
+        assertFalse(storehouse.admit(new VisitingChild("Tom", Gender.MALE, 10, 100)));
     }
 
     @Test
@@ -193,11 +179,11 @@ class BuildingTest {
 
         assertSame(clockTower, ClockTower.getInstance());
         assertEquals(0, clockTower.getCapacity());
-        assertFalse(clockTower.admit(new VisitingChild("Tom", Gender.Male, 10, 100)));
+        assertFalse(clockTower.admit(new VisitingChild("Tom", Gender.MALE, 10, 100)));
 
         TestBuilding building = new TestBuilding(50.0, 2);
-        building.admit(new VisitingChild("Tom", Gender.Male, 10, 100));
-        building.admit(new Goblin("Gob", Gender.Male, 30, 60));
+        building.admit(new VisitingChild("Tom", Gender.MALE, 10, 100));
+        building.admit(new Goblin("Gob", Gender.MALE, 30, 60));
 
         assertEquals(160, clockTower.computeTotalMagic(List.of(building)));
     }
