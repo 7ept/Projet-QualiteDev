@@ -9,7 +9,6 @@ import com.santavillage.character.FantasticBeing;
 import com.santavillage.character.Worker;
 import com.santavillage.event.state.ExhaustedState;
 import com.santavillage.character.LivingSnowman;
-import com.santavillage.character.PostalElf;
 import com.santavillage.character.Character;
 import com.santavillage.event.state.HungryState;
 import com.santavillage.event.state.MeltingState;
@@ -60,7 +59,7 @@ public class CharacterEventManager extends AbstractEventManager<Character, Chara
                 int prankFatigue = Math.min(100, character.getFatigue() + PRANK_FATIGUE_PENALTY);
                 character.setFatigue(prankFatigue);
                 character.updateMagicBar(-PRANK_MAGIC_LOSS);
-                if (character instanceof PostalElf) {
+                if (character instanceof MischievousGoblin) {
                     nextState = new PranksterState("fatigué");    
                 }
                 else
@@ -72,7 +71,7 @@ public class CharacterEventManager extends AbstractEventManager<Character, Chara
                 if (character instanceof Worker worker) {
                     if (character.getFatigue() >= FATIGUE_WORK_REFUSAL_THRESHOLD) {
                         character.updateMagicBar(-10);
-                        if (character instanceof PostalElf) 
+                        if (character instanceof MischievousGoblin) 
                         {
                             nextState = new PranksterState(" fait grève ");    
                         }
