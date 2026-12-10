@@ -15,7 +15,6 @@ public class VisitingChild extends Humanoid implements Entertainer {
     public String entertain() {
         updateMagicBar(7);
         String str = this.name + " est entrain de s'amuser ! youpi";
-        System.out.println(str);
         return str;
     }
 

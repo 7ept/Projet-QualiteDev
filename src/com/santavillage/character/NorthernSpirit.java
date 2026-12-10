@@ -9,7 +9,6 @@ public class NorthernSpirit extends Creature implements FantasticBeing {
     public String beFantastic() {
         updateMagicBar(17);
         String str = this.name + " est entrain de vagabonder !";
-        System.out.println(str);
         return str;
     }
 }

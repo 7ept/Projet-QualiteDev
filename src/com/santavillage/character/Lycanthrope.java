@@ -114,11 +114,11 @@ public class Lycanthrope extends Creature implements FantasticBeing{
 
     public String transform(){
         Random rng = new Random();
-        boolean wasAlphaMale = this.dominationRank == Hierarchy.ALPHA && this.gender == Gender.Male;
+        boolean wasAlphaMale = this.dominationRank == Hierarchy.ALPHA && this.gender == Gender.MALE;
         String str = this.name + " se transforme en humain !";
         this.isTransformed = true;
         int chancesToLeavePack = Math.max(10,80- this.level);
-        boolean wasAlphaFemale = this.dominationRank == Hierarchy.ALPHA && this.gender == Gender.Female;
+        boolean wasAlphaFemale = this.dominationRank == Hierarchy.ALPHA && this.gender == Gender.FEMALE;
         
         
         if (this.pack != null && rng.nextInt(100) < chancesToLeavePack) {
@@ -134,10 +134,10 @@ public class Lycanthrope extends Creature implements FantasticBeing{
         if(this.dominationRank == null || target.dominationRank == null){
             return false;
         }
-        boolean alphaChallenge = target.dominationRank == Hierarchy.ALPHA && target.gender == Gender.Male && this.gender == Gender.Male && this.pack == target.pack;
+        boolean alphaChallenge = target.dominationRank == Hierarchy.ALPHA && target.gender == Gender.MALE && this.gender == Gender.MALE && this.pack == target.pack;
         int aggressorStrength = this.impetuosity * this.strength;
         int targetStrength = target.strength;
-        if (aggressorStrength >= targetStrength && !(target.gender == Gender.Female && target.dominationRank == Hierarchy.ALPHA)) {
+        if (aggressorStrength >= targetStrength && !(target.gender == Gender.FEMALE && target.dominationRank == Hierarchy.ALPHA)) {
             if (this.level > target.level || target.dominationRank == Hierarchy.OMEGA) {
                 this.dominationFactor += 8;
                 target.dominationFactor -= 9;
@@ -167,7 +167,6 @@ public class Lycanthrope extends Creature implements FantasticBeing{
     public String beFantastic() {
         updateMagicBar(21);
         String str = this.name + " montre ses crocs !";
-        System.out.println(str);
         return str;
     }
 }

@@ -1,7 +1,6 @@
 package com.santavillage.building;
 
 import com.santavillage.character.Character;
-import com.santavillage.character.Creature;
 
 public class Enclosure extends Building implements RestPlace {
 
@@ -24,7 +23,8 @@ public class Enclosure extends Building implements RestPlace {
     @Override
     public void rest() {
         for (Character character : getCharacters()) {
-            character.goesToRest(true);
+            String restMsg = character.goesToRest(true);
+            System.out.println(restMsg);
         }
     }
 }

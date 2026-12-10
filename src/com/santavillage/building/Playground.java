@@ -1,6 +1,8 @@
 package com.santavillage.building;
 
 import com.santavillage.character.Character;
+import com.santavillage.character.Entertainer;
+import com.santavillage.character.FantasticBeing;
 
 public class Playground extends Building implements EntertainmentPlace{
 
@@ -23,6 +25,17 @@ public class Playground extends Building implements EntertainmentPlace{
 
     @Override
     public void entertain() {
-        System.out.println(getCharacters().size() + " personnages jouent.");
+        for(Character character : this.getCharacters()) {
+            if (character instanceof Entertainer) {
+                Entertainer entertainer = (Entertainer) character;
+                String entertainMsg = entertainer.entertain();
+                System.out.println(entertainMsg);
+            }
+            if (character instanceof FantasticBeing) {
+                FantasticBeing fantasticBeing = (FantasticBeing) character;
+                String fantasticMsg = fantasticBeing.beFantastic();
+                System.out.println(fantasticMsg);
+            }
+        }
     }
 }

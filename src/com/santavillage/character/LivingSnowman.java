@@ -9,7 +9,6 @@ public class LivingSnowman extends Creature implements FantasticBeing{
     public String beFantastic() {
         updateMagicBar(22);
         String str = this.name + " fais une zone de neige !";
-        System.out.println(str);
         return str;
     }
 }
