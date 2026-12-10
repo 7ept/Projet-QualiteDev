@@ -1,5 +1,5 @@
 package com.santavillage.village;
-import com.santavillage.batiment.*;
+import com.santavillage.building.*;
 import java.util.Scanner;
 import com.santavillage.character.*;
 

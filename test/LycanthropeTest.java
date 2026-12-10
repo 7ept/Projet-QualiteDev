@@ -90,9 +90,9 @@ public class LycanthropeTest {
         Lycanthrope lyc = new Lycanthrope("lycanroque", Gender.Male, 20, 100, 20, 1, 2, Hierarchy.OMEGA, null);
 
         assertTrue(lyc.show().contains("Caractéristiques de lycanroque"));
-        Howl howl = lyc.scream(Howls.APPARTENANCE);
-        assertSame(lyc, howl.getCeluiQuiCrie());
-        assertEquals(Howls.APPARTENANCE, howl.getHowl());
+        Howl howl = lyc.scream(Howls.PACK_BELONGING);
+        assertSame(lyc, howl.getHowlingLycanthrope());
+        assertEquals(Howls.PACK_BELONGING, howl.getHowl());
         assertTrue(howl.show().contains("Sa meute : Solitaire"));
     }
 
@@ -106,7 +106,7 @@ public class LycanthropeTest {
         assertEquals(9, aggressor.getDomFactor());
         assertEquals(-8, target.getDomFactor());
 
-        assertTrue(aggressor2.becomeAgressive(target));
+        assertTrue(aggressor2.becomeAggressive(target));
         assertEquals(9, aggressor2.getDomFactor());
         assertEquals(-17, target.getDomFactor());
     }

@@ -28,24 +28,24 @@ public class EncounterManagerTest {
     @Test
     void guaranteedAttack() {
         EncounterManager manager = new EncounterManager();
-        Lycanthrope loup = new Lycanthrope("Lou", Gender.Male, 10, 40, 6, 1, 1, Hierarchy.OMEGA, null);
-        VisitingChild enfant = new VisitingChild("Léo", Gender.Male, 10, 50);
+        Lycanthrope wolf = new Lycanthrope("Lou", Gender.Male, 10, 40, 6, 1, 1, Hierarchy.OMEGA, null);
+        VisitingChild child = new VisitingChild("Léo", Gender.Male, 10, 50);
 
-        EncounterResult result = manager.resolveEncounters(List.of(loup, enfant), 1.0, false);
+        EncounterResult result = manager.resolveEncounters(List.of(wolf, child), 1.0, false);
 
         assertEquals(1, result.devouredCharacters().size());
-        assertEquals(enfant, result.devouredCharacters().get(0));
+        assertEquals(child, result.devouredCharacters().get(0));
     }
     @Test
     void anyCreatureCanDevour() {
         EncounterManager manager = new EncounterManager();
-        Creature autreCreature = new Creature("Créature Mystère", Gender.Female, 80, 100) {};
-        VisitingChild enfant = new VisitingChild("Léo", Gender.Male, 10, 50);
+        Creature otherCreature = new Creature("Créature Mystère", Gender.Female, 80, 100) {};
+        VisitingChild child = new VisitingChild("Léo", Gender.Male, 10, 50);
 
-        EncounterResult result = manager.resolveEncounters(List.of(autreCreature, enfant), 1.0, false);
+        EncounterResult result = manager.resolveEncounters(List.of(otherCreature, child), 1.0, false);
 
         assertEquals(1, result.devouredCharacters().size());
-        assertEquals(enfant, result.devouredCharacters().get(0));
+        assertEquals(child, result.devouredCharacters().get(0));
     }
 
     @Test

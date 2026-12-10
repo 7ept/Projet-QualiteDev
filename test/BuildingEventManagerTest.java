@@ -1,8 +1,8 @@
 package test;
 
-import com.santavillage.batiment.Building;
+import com.santavillage.building.Building;
 import com.santavillage.event.BuildingEventManager;
-import com.santavillage.batiment.Cleanliness;
+import com.santavillage.building.Cleanliness;
 import com.santavillage.character.Character;
 import org.junit.jupiter.api.Test;
 import java.util.List;

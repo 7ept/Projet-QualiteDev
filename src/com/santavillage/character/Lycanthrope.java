@@ -1,6 +1,6 @@
 package com.santavillage.character;
 import java.util.Random;
-import com.santavillage.batiment.*;
+import com.santavillage.building.*;
 
 public class Lycanthrope extends Creature implements FantasticBeing{
 
@@ -28,7 +28,7 @@ public class Lycanthrope extends Creature implements FantasticBeing{
         } if (age >= 30) {
             this.ageCat = AgeCategory.OLD;
         }
-        this.level = this.ageCat.getAgeCatNb() + this.getStrength() + this.getDomFactor() + (dominationRank.getLevel() * this.getImpetuosity()); 
+        this.level = this.ageCat.getAgeCategoryValue() + this.getStrength() + this.getDomFactor() + (dominationRank.getLevel() * this.getImpetuosity());
     }
 
     public int getStrength(){
@@ -130,25 +130,25 @@ public class Lycanthrope extends Creature implements FantasticBeing{
         return str;
     }
 
-    public boolean tryDomination(Lycanthrope cible){
-        if(this.dominationRank == null || cible.dominationRank == null){
+    public boolean tryDomination(Lycanthrope target){
+        if(this.dominationRank == null || target.dominationRank == null){
             return false;
         }
-        boolean alphaChallenge = cible.dominationRank == Hierarchy.ALPHA && cible.gender == Gender.Male && this.gender == Gender.Male && this.pack == cible.pack;
-        int strengthAgresseur = this.impetuosity * this.strength;
-        int strengthVictime = cible.strength;
-        if (strengthAgresseur >= strengthVictime && !(cible.gender == Gender.Female && cible.dominationRank == Hierarchy.ALPHA)) {
-            if (this.level > cible.level || cible.dominationRank == Hierarchy.OMEGA) {
+        boolean alphaChallenge = target.dominationRank == Hierarchy.ALPHA && target.gender == Gender.Male && this.gender == Gender.Male && this.pack == target.pack;
+        int aggressorStrength = this.impetuosity * this.strength;
+        int targetStrength = target.strength;
+        if (aggressorStrength >= targetStrength && !(target.gender == Gender.Female && target.dominationRank == Hierarchy.ALPHA)) {
+            if (this.level > target.level || target.dominationRank == Hierarchy.OMEGA) {
                 this.dominationFactor += 8;
-                cible.dominationFactor -= 9;
-                if (!this.dominationRank.heDominates(cible.dominationRank)) {
-                    Hierarchy temp = cible.dominationRank;
-                    cible.setDomRank(this.dominationRank);
+                target.dominationFactor -= 9;
+                if (!this.dominationRank.heDominates(target.dominationRank)) {
+                    Hierarchy temp = target.dominationRank;
+                    target.setDomRank(this.dominationRank);
                     this.setDomRank(temp);
                 } 
                 return true;
             } else {
-                cible.becomeAgressive(this);
+                target.becomeAggressive(this);
                 if (alphaChallenge) loseAlphaChallenge();
                 return false;
             }
@@ -157,9 +157,9 @@ public class Lycanthrope extends Creature implements FantasticBeing{
         return false;
     }
 
-    public boolean becomeAgressive(Lycanthrope cible){
+    public boolean becomeAggressive(Lycanthrope target){
         this.dominationFactor += 8;
-        cible.dominationFactor -= 9;
+        target.dominationFactor -= 9;
         return true;
     }
 

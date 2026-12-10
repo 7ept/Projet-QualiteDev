@@ -1,5 +1,5 @@
 package com.santavillage.event;
-import com.santavillage.batiment.Storehouse;
+import com.santavillage.building.Storehouse;
 import com.santavillage.food.FoodType;
 import java.util.Random;
 

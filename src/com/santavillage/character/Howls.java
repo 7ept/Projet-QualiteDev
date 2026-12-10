@@ -1,7 +1,7 @@
 package com.santavillage.character;
 
 public enum Howls {
-    APPARTENANCE("Appartenance à une meute"),
+    PACK_BELONGING("Appartenance à une meute"),
     DOMINATION("Domination"),
     SUBMISSION("Soumission"),
     AGGRESSIVENESS("Agressivité");

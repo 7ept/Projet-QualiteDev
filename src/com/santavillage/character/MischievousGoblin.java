@@ -1,4 +1,4 @@
 package com.santavillage.character;
 
-public class MischeviousGoblin {
+public class MischievousGoblin {
 }

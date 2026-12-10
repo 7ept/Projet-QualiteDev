@@ -5,13 +5,13 @@ public enum AgeCategory {
     ADULT(25), 
     OLD(40);
 
-    private final int ageCatNb;
+    private final int ageCategoryValue;
 
-    AgeCategory(int ageCatNb){
-        this.ageCatNb = ageCatNb;
+    AgeCategory(int ageCategoryValue){
+        this.ageCategoryValue = ageCategoryValue;
     }
 
-    public int getAgeCatNb(){
-        return ageCatNb;
+    public int getAgeCategoryValue(){
+        return ageCategoryValue;
     }
 }

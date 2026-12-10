@@ -1,4 +1,4 @@
-package com.santavillage.batiment;
+package com.santavillage.building;
 
 public interface WorkPlace {
     void work();
