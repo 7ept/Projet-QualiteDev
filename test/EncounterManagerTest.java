@@ -3,6 +3,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import com.santavillage.character.Gender;
+import com.santavillage.character.Hierarchy;
 import com.santavillage.character.Lycanthrope;
 import com.santavillage.character.Santa;
 import com.santavillage.character.VisitingChild;
@@ -27,7 +28,7 @@ public class EncounterManagerTest {
     @Test
     void guaranteedAttack() {
         EncounterManager manager = new EncounterManager();
-        Lycanthrope loup = new Lycanthrope("louue", Gender.Male, 50, 50);
+        Lycanthrope loup = new Lycanthrope("Lou", Gender.Male, 10, 40, 6, 1, 1, Hierarchy.OMEGA, null);
         VisitingChild enfant = new VisitingChild("Léo", Gender.Male, 10, 50);
 
         EncounterResult result = manager.resolveEncounters(List.of(loup, enfant), 1.0, false);
