@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReserveEventManager.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.santavillage.event</a> &gt; <span class="el_source">ReserveEventManager.java</span></div><h1>ReserveEventManager.java</h1><pre class="source lang-java linenums">package com.santavillage.event;
+import com.santavillage.building.Storehouse;
+import com.santavillage.food.FoodType;
+import java.util.Random;
+
+public class ReserveEventManager extends AbstractEventManager&lt;Storehouse, Integer&gt; {
+
+    public ReserveEventManager() {
+<span class="fc" id="L9">        super();</span>
+<span class="fc" id="L10">    }</span>
+
+    public ReserveEventManager(Random random) {
+<span class="fc" id="L13">        super(random);</span>
+<span class="fc" id="L14">    }</span>
+
+    @Override
+    protected Integer getDefaultState() {
+<span class="fc" id="L18">        return 0;</span>
+    }
+
+    @Override
+    protected String applyRandomEffect(Storehouse reserve) {
+<span class="fc" id="L23">        FoodType[] types = FoodType.values();</span>
+<span class="fc" id="L24">        FoodType chosenType = types[random.nextInt(types.length)];</span>
+<span class="fc" id="L25">        int bonusAmount = 10 + random.nextInt(21);</span>
+        
+<span class="pc bpc" id="L27" title="1 of 2 branches missed.">        if (reserve.store(chosenType, bonusAmount)) {</span>
+<span class="fc" id="L28">            currentStates.put(reserve, bonusAmount);</span>
+<span class="fc" id="L29">            return &quot;réserve : +&quot; + bonusAmount + &quot; &quot; + chosenType;</span>
+        }
+<span class="nc" id="L31">        return &quot;réserve pleine pour &quot; + chosenType;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

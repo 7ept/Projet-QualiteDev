@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EncounterManager.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.santavillage.event.encounter</a> &gt; <span class="el_source">EncounterManager.java</span></div><h1>EncounterManager.java</h1><pre class="source lang-java linenums">package com.santavillage.event.encounter;
+
+import com.santavillage.character.Character;
+import com.santavillage.event.encounter.EncounterOutcome.Devoured;
+import com.santavillage.event.encounter.EncounterOutcome.WitnessTrauma;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
+import java.util.Random;
+import com.santavillage.character.Humanoid;
+import com.santavillage.character.Creature;
+
+public class EncounterManager {
+    private static final double SLEEPING_RISK_PROBABILITY = 0.25;
+    private static final double NOISE_RISK_PROBABILITY = 0.5;
+    private static final int WITNESS_MAGIC_LOSS = 15;
+
+    private final Random random;
+
+    public EncounterManager() {
+<span class="fc" id="L22">        this(new Random());</span>
+<span class="fc" id="L23">    }</span>
+
+<span class="fc" id="L25">    public EncounterManager(Random random) {</span>
+<span class="fc" id="L26">        this.random = Objects.requireNonNull(random);</span>
+<span class="fc" id="L27">    }</span>
+
+    public EncounterResult resolveEncounters(List&lt;Character&gt; characters, double baseProbability, boolean isNoisy) {
+<span class="fc" id="L30">        Objects.requireNonNull(characters);</span>
+<span class="pc bpc" id="L31" title="1 of 4 branches missed.">        if (baseProbability &lt; 0.0 || baseProbability &gt; 1.0) {</span>
+<span class="fc" id="L32">            throw new IllegalArgumentException(&quot;Base probability doit etre entre 0.0 et 1.0&quot;);</span>
+        }
+<span class="fc" id="L34">        List&lt;Character&gt; predators = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L35">        List&lt;Character&gt; humanoids = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L37">        Iterator&lt;Character&gt; it = characters.iterator();</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        while (it.hasNext()) {</span>
+<span class="fc" id="L39">            Character current = it.next();</span>
+<span class="pc bpc" id="L40" title="1 of 2 branches missed.">            if (current == null) {</span>
+<span class="nc" id="L41">                continue;</span>
+            }
+            
+<span class="fc bfc" id="L44" title="All 2 branches covered.">            if (isPredator(current)) {</span>
+<span class="fc" id="L45">                predators.add(current);</span>
+<span class="pc bpc" id="L46" title="1 of 2 branches missed.">            } else if (isHumanoid(current)) {</span>
+<span class="fc" id="L47">                humanoids.add(current);</span>
+            }
+<span class="fc" id="L49">        }</span>
+
+
+<span class="pc bpc" id="L52" title="1 of 4 branches missed.">            if (predators.isEmpty() || humanoids.isEmpty()) {</span>
+<span class="fc" id="L53">                return EncounterResult.noEncounter();</span>
+            }
+<span class="fc" id="L55">            List&lt;EncounterOutcome&gt; outcomes = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L56">            List&lt;Character&gt; devouredCharacters = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L57">            List&lt;Character&gt; witnesses = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L59" title="All 2 branches covered.">            for (Character target : humanoids) {</span>
+<span class="fc" id="L60">                double risk = baseProbability;</span>
+
+<span class="pc bpc" id="L62" title="1 of 2 branches missed.">                if (isNoisy) {</span>
+<span class="nc" id="L63">                    risk += NOISE_RISK_PROBABILITY;</span>
+                }
+<span class="pc bpc" id="L65" title="1 of 2 branches missed.">                if (target.isSleepy()) {</span>
+<span class="nc" id="L66">                    risk += SLEEPING_RISK_PROBABILITY;</span>
+
+                }
+<span class="fc" id="L69">                risk = Math.min(1.0, risk);</span>
+
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">                if (random.nextDouble() &lt; risk) {</span>
+<span class="fc" id="L72">                    Character predator = predators.get(random.nextInt(predators.size()));</span>
+<span class="fc" id="L73">                    devouredCharacters.add(target);</span>
+<span class="fc" id="L74">                    outcomes.add(new Devoured(predator.getName(), target.getName()));</span>
+
+<span class="fc bfc" id="L76" title="All 2 branches covered.">                    for (Character witness : humanoids) {</span>
+<span class="pc bpc" id="L77" title="3 of 4 branches missed.">                        if (witness != target &amp;&amp; !devouredCharacters.contains(witness)) {</span>
+<span class="nc" id="L78">                            witness.updateMagicBar(-WITNESS_MAGIC_LOSS);</span>
+<span class="nc" id="L79">                            witnesses.add(witness);</span>
+<span class="nc" id="L80">                            outcomes.add(new WitnessTrauma(witness.getName(), WITNESS_MAGIC_LOSS));</span>
+                        }
+<span class="fc" id="L82">                    }</span>
+                }
+<span class="fc" id="L84">            }</span>
+<span class="pc bpc" id="L85" title="1 of 2 branches missed.">            if (outcomes.isEmpty()) {</span>
+<span class="nc" id="L86">                return EncounterResult.noEncounter();</span>
+            }
+<span class="fc" id="L88">            return new EncounterResult(outcomes, devouredCharacters, witnesses);}</span>
+
+    
+        
+
+
+    private boolean isPredator(Character character) {
+<span class="pc bpc" id="L95" title="1 of 4 branches missed.">        return character instanceof Creature &amp;&amp; !isHumanoid(character);</span>
+    }
+
+    private boolean isHumanoid(Character character) {
+<span class="fc" id="L99">        return character instanceof Humanoid;</span>
+    }
+}
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

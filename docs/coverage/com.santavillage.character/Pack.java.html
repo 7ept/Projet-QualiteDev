@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Pack.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.santavillage.character</a> &gt; <span class="el_source">Pack.java</span></div><h1>Pack.java</h1><pre class="source lang-java linenums">package com.santavillage.character;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Pack {
+
+
+    private String name;
+    private List&lt;Lycanthrope&gt; members;
+    private Lycanthrope alphaMale;
+    private Lycanthrope alphaFemale;
+
+<span class="fc" id="L14">    public Pack(String name, List&lt;Lycanthrope&gt; members) {</span>
+<span class="fc" id="L15">        this.name = name;</span>
+<span class="fc" id="L16">        this.members = new ArrayList&lt;&gt;(members);</span>
+<span class="fc bfc" id="L17" title="All 2 branches covered.">        for (Lycanthrope l : this.members) {</span>
+<span class="fc" id="L18">            l.setPack(this);</span>
+<span class="fc" id="L19">        }</span>
+<span class="fc" id="L20">        createAlphaCouple();</span>
+<span class="fc" id="L21">    }</span>
+
+    public void addMember(Lycanthrope l) {
+<span class="nc bnc" id="L24" title="All 2 branches missed.">        if (!this.members.contains(l)) {</span>
+<span class="nc" id="L25">            this.members.add(l);</span>
+<span class="nc" id="L26">            l.setPack(this);</span>
+<span class="nc" id="L27">            l.setDomRank(Hierarchy.OMEGA);</span>
+        }
+<span class="nc" id="L29">    }</span>
+
+    public void removeMember(Lycanthrope l) {
+<span class="pc bpc" id="L32" title="1 of 2 branches missed.">        if (this.members.remove(l)) {</span>
+<span class="fc" id="L33">            l.setPack(null);</span>
+<span class="fc" id="L34">            l.setDomRank(null);</span>
+        }
+<span class="fc" id="L36">    }</span>
+
+    public void packScream() {
+<span class="nc bnc" id="L39" title="All 2 branches missed.">        for (Lycanthrope l : members) {</span>
+<span class="nc" id="L40">            l.scream(Howls.PACK_BELONGING);</span>
+<span class="nc" id="L41">        }</span>
+<span class="nc" id="L42">    }</span>
+
+    public void createAlphaCouple() {
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        for (Lycanthrope l : members) {</span>
+<span class="pc bpc" id="L46" title="1 of 2 branches missed.">            if (l.getAgeCat() == AgeCategory.ADULT) {</span>
+<span class="pc bpc" id="L47" title="2 of 6 branches missed.">                if (l.getGender() == Gender.Male &amp;&amp; (alphaMale == null || l.getStrength() &gt; alphaMale.getStrength())) {</span>
+<span class="fc" id="L48">                    alphaMale = l;</span>
+<span class="pc bpc" id="L49" title="5 of 6 branches missed.">                } else if (l.getGender() == Gender.Female &amp;&amp; (alphaFemale == null || l.getStrength() &gt; alphaFemale.getStrength())) {</span>
+<span class="nc" id="L50">                    alphaFemale = l;</span>
+                }
+            }
+<span class="fc" id="L53">        }</span>
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">        if (alphaMale != null) {</span>
+<span class="fc" id="L55">            alphaMale.setDomRank(Hierarchy.ALPHA);</span>
+        }
+<span class="pc bpc" id="L57" title="1 of 2 branches missed.">        if (alphaFemale != null) {</span>
+<span class="nc" id="L58">            alphaFemale.setDomRank(Hierarchy.ALPHA);</span>
+        }
+<span class="fc" id="L60">    }</span>
+
+    public void changeAlphaMale(Lycanthrope winner) {
+<span class="nc" id="L63">        Hierarchy oldRank = winner.getDomRank();</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">        if (alphaMale != null) {</span>
+<span class="nc" id="L65">            alphaMale.setDomRank(oldRank);</span>
+        }
+<span class="nc bnc" id="L67" title="All 2 branches missed.">        if (alphaFemale != null) {</span>
+<span class="nc" id="L68">            alphaFemale.setDomRank(oldRank);</span>
+        }
+<span class="nc" id="L70">        alphaMale = winner;</span>
+<span class="nc" id="L71">        alphaMale.setDomRank(Hierarchy.ALPHA);</span>
+
+<span class="nc" id="L73">        alphaFemale = null;</span>
+<span class="nc bnc" id="L74" title="All 2 branches missed.">        for (Lycanthrope l : members) {</span>
+<span class="nc bnc" id="L75" title="All 4 branches missed.">            if (l.getGender() == Gender.Female &amp;&amp; l.getAgeCat() == AgeCategory.ADULT) {</span>
+<span class="nc bnc" id="L76" title="All 4 branches missed.">                if (alphaFemale == null || l.getLevel() &gt; alphaFemale.getLevel()) {</span>
+<span class="nc" id="L77">                    alphaFemale = l;</span>
+                }
+            }
+<span class="nc" id="L80">        }</span>
+<span class="nc bnc" id="L81" title="All 2 branches missed.">        if (alphaFemale != null) {</span>
+<span class="nc" id="L82">            alphaFemale.setDomRank(Hierarchy.ALPHA);</span>
+        }
+<span class="nc" id="L84">    }</span>
+
+<span class="nc" id="L86">    public String getName() { return name; }</span>
+
+<span class="nc" id="L88">    public Lycanthrope getAlphaMale() { return alphaMale; }</span>
+
+<span class="nc" id="L90">    public Lycanthrope getAlphaFemale() { return alphaFemale; }</span>
+
+<span class="fc" id="L92">    public List&lt;Lycanthrope&gt; getMembers() { return members; }</span>
+
+    public void showPackInfo() {
+<span class="nc bnc" id="L95" title="All 2 branches missed.">        for (Lycanthrope l : members) {</span>
+<span class="nc" id="L96">            l.show();</span>
+<span class="nc" id="L97">        }</span>
+<span class="nc" id="L98">        System.out.println(&quot;Number of members: &quot; + members.size());</span>
+<span class="nc bnc" id="L99" title="All 2 branches missed.">        if (alphaMale != null) {</span>
+<span class="nc" id="L100">            System.out.println(&quot;Alpha: &quot; + alphaMale.getName());</span>
+        } 
+<span class="nc bnc" id="L102" title="All 2 branches missed.">        if (alphaFemale != null) {</span>
+<span class="nc" id="L103">            System.out.println(&quot;Alphette: &quot; + alphaFemale.getName());</span>
+        }
+       
+<span class="nc" id="L106">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

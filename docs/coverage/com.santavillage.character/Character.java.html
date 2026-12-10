@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Character.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.santavillage.character</a> &gt; <span class="el_source">Character.java</span></div><h1>Character.java</h1><pre class="source lang-java linenums">package com.santavillage.character;
+
+import com.santavillage.food.FoodType;
+import java.util.Objects;
+
+public abstract class Character {
+    protected final String name;
+    protected final Gender gender; 
+    protected int age;
+    protected int hunger;
+    protected int fatigue;
+    protected boolean sleepy;
+    protected int magicBar;
+
+<span class="fc" id="L15">    protected Character(String name , Gender gender , int age , int magicBar){</span>
+
+<span class="fc" id="L17">        this.name = Objects.requireNonNull(name, &quot;Le nom ne doit pas être vide (-_-)&quot;);</span>
+<span class="fc" id="L18">        this.gender = Objects.requireNonNull(gender, &quot;Le genre ne doit pas être vide (-.-)&quot;);</span>
+<span class="fc" id="L19">        this.age = Math.max(0,age);</span>
+<span class="fc" id="L20">        this.hunger = 20;</span>
+<span class="fc" id="L21">        this.fatigue = 10;</span>
+<span class="fc" id="L22">        this.sleepy = false;</span>
+<span class="fc" id="L23">        this.magicBar = magicBar;</span>
+
+<span class="fc" id="L25">    }</span>
+
+    public String getName(){
+<span class="fc" id="L28">        return name;</span>
+    }
+
+    public Gender getGender(){
+<span class="fc" id="L32">        return gender;</span>
+    }
+
+    public int getAge(){
+<span class="fc" id="L36">        return age;</span>
+    }
+
+    public int getHunger(){
+<span class="fc" id="L40">        return hunger;</span>
+    }
+
+    public int setHunger(int new_H){
+<span class="fc" id="L44">        this.hunger = new_H;</span>
+<span class="fc" id="L45">        return this.hunger;</span>
+    }
+
+    public int getFatigue(){
+<span class="fc" id="L49">        return fatigue;</span>
+    }
+
+    public int setFatigue(int new_F){
+<span class="fc" id="L53">        this.fatigue = new_F;</span>
+<span class="fc" id="L54">        return this.fatigue;</span>
+    }
+
+    public boolean isSleepy(){
+<span class="fc" id="L58">        return sleepy;</span>
+    }
+
+    public int getMagicBar(){
+<span class="fc" id="L62">        return magicBar;</span>
+    }
+
+
+    public boolean isHumanoid(){
+<span class="fc" id="L67">        return false;</span>
+    }
+
+    public boolean isCreature(){
+<span class="fc" id="L71">        return false;</span>
+    }
+    public String makeSound(){
+<span class="fc" id="L74">        String str = this.name + &quot; a fait un son !&quot;;</span>
+<span class="fc" id="L75">        System.out.println(str);</span>
+<span class="fc" id="L76">        return str;</span>
+    }
+
+    public String move(String buildingName){
+<span class="fc" id="L80">        String str = this.name + &quot; se dirige vers &quot; + buildingName;</span>
+<span class="fc" id="L81">        System.out.println(str);</span>
+<span class="fc" id="L82">        return str;</span>
+    }
+
+    public String eat(FoodType food){
+<span class="fc" id="L86">        this.hunger = Math.max(0 , this.hunger - food.getNutritionalValue());</span>
+<span class="fc" id="L87">        String str = this.name + &quot; a mangé &quot; + food + &quot; , maintenant sa faim est à &quot; + this.hunger;</span>
+<span class="fc" id="L88">        System.out.println(str);</span>
+<span class="fc" id="L89">        return str;</span>
+    }
+
+    public String goesToRest(boolean Dors){
+
+<span class="fc" id="L94">        this.sleepy = Dors;</span>
+        String str;
+
+<span class="fc bfc" id="L97" title="All 2 branches covered.">        if (Dors){</span>
+<span class="fc" id="L98">            this.fatigue = Math.max(0 , this.fatigue - 20);</span>
+<span class="fc" id="L99">            str = this.name + &quot; se repose...Zzz&quot;;</span>
+        } else {
+<span class="fc" id="L101">            str = this.name + &quot; se remet en activité !!&quot;;</span>
+        }
+<span class="fc" id="L103">        System.out.println(str);</span>
+<span class="fc" id="L104">        return str;</span>
+    }
+
+    public int updateMagicBar(int k){
+<span class="fc" id="L108">        this.magicBar += k;</span>
+<span class="fc" id="L109">        return this.magicBar;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
