@@ -124,3 +124,6 @@ Projet-QualiteDev/
 
 afin d'ameliorer nous avons eu comme idee d'ajouter d'autres design patterns ainsi que pousser davantage les tests JUnit 5 sur les interactions entre batiments, evenements et meutes.
 Nous aurions aimer également améliorer les évènements aléatoire afin de rendre la simulation encore plus imprévisible et aussi donc rendre cette simulation plus réaliste . Pour cela on aurait pu par exemple ajouter de nouveaux états
+
+## Documentation
+* [Manuel d'utilisation (`UseMan.md`)](UseMan.md)
